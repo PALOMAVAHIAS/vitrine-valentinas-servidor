@@ -168,11 +168,19 @@ app.post('/api/checkout', async (req, res) => {
     }
     const headers = { 'Content-Type': 'application/json' };
     if (INFINITE_API_KEY) headers['X-Api-Key'] = INFINITE_API_KEY;
-    const response = await fetch(INFINITE_LINKS_URL, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(payload),
-    });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    let response;
+    try {
+      response = await fetch(INFINITE_LINKS_URL, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.url) {
       log('InfinitePay /links falhou:', response.status, data && data.message ? data.message : 'sem URL de checkout na resposta');
@@ -192,6 +200,9 @@ app.post('/api/checkout', async (req, res) => {
     res.json({ checkout_url: data.url, order_nsu: orderNsu, total_cents: totalCents });
   } catch (err) {
     log('Erro em /api/checkout:', err.message);
+    if (err && err.name === 'AbortError') {
+      return res.status(502).json({ error: 'A InfinitePay demorou demais para responder. Tente novamente.' });
+    }
     res.status(500).json({ error: 'Erro interno ao criar o checkout. Tente novamente.' });
   }
 });
@@ -211,11 +222,19 @@ app.post('/api/webhook/infinitepay', async (req, res) => {
     if (INFINITE_API_KEY) checkHeaders['X-Api-Key'] = INFINITE_API_KEY;
     let paid = false;
     try {
-      const check = await fetch(INFINITE_CHECK_URL, {
-        method: 'POST',
-        headers: checkHeaders,
-        body: JSON.stringify(checkPayload),
-      });
+      const checkController = new AbortController();
+      const checkTimeout = setTimeout(() => checkController.abort(), 15000);
+      let check;
+      try {
+        check = await fetch(INFINITE_CHECK_URL, {
+          method: 'POST',
+          headers: checkHeaders,
+          body: JSON.stringify(checkPayload),
+          signal: checkController.signal,
+        });
+      } finally {
+        clearTimeout(checkTimeout);
+      }
       const checkData = await check.json().catch(() => ({}));
       paid = check.ok && checkData.paid === true;
       if (!paid) log(`payment_check não confirmou pagamento: order_nsu=${order_nsu} status=${check.status}`);
