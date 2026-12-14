@@ -15,7 +15,8 @@ abaixo e `GET /api/products/sync`): dedicada, separada do Pluga e do Conta Azul.
 | --- | --- |
 | `GET /health` | Saúde do servidor: `{ok: true, ...}` |
 | `GET /api/products` | Catálogo com os 46 produtos (`products.json`) |
-| `POST /api/checkout` | Recebe `{items: [{name, quantity}], customer?}`, confere preço/estoque contra o catálogo e cria o link do InfinitePay. Devolve `{checkout_url, order_nsu, total_cents}` |
+| `POST /api/frete` | Recebe `{cep}` (destino, 8 dígitos, com ou sem hífen) e cota Correios PAC/SEDEX no Melhor Envio a partir do `CEP_ORIGEM`, com a embalagem padrão das variáveis `FRETE_*`. Devolve `{cep, options: [{service_id, name, price_cents, delivery_min_days, delivery_max_days}]}`. CEP inválido: 400. Sem `MELHOR_ENVIO_TOKEN`: 503 "frete não configurado" (nunca inventa valor). Falha do Melhor Envio: 502 |
+| `POST /api/checkout` | Recebe `{items: [{name, quantity}], customer?, shipping?}`, confere preço/estoque contra o catálogo e cria o link do InfinitePay. Devolve `{checkout_url, order_nsu, total_cents}`. Com `shipping: {cep, service_id}` (1=PAC, 2=SEDEX), o servidor **re-cota o frete no Melhor Envio** (nunca aceita preço vindo do navegador), adiciona o item "Frete Correios PAC/SEDEX" ao link, soma ao total e registra `shipping {cep, service_id, service_name, frete_cents}` no pedido. Sem `shipping`, comportamento de antes (retirada/sem frete) |
 | `POST /api/webhook/infinitepay` | Recebe o webhook da InfinitePay, confirma com `payment_check` e só marca o pedido como pago quando `paid: true`. Pedidos ficam em `orders.json` |
 | `GET /api/products/sync` | **STUB — não implementado.** Devolve 501 com o desenho exato da sincronização com a BASE (abas e campos que vai ler) |
 
@@ -34,9 +35,15 @@ Teste rápido (sem criar pagamento):
 curl http://localhost:3000/health
 curl http://localhost:3000/api/products | head -c 400
 curl http://localhost:3000/api/products/sync
+curl -X POST http://localhost:3000/api/frete \
+  -H 'Content-Type: application/json' \
+  -d '{"cep":"01310-100"}'
+# sem MELHOR_ENVIO_TOKEN no ambiente, devolve 503 "frete não configurado"
 curl -X POST http://localhost:3000/api/checkout \
   -H 'Content-Type: application/json' \
   -d '{"items":[{"name":"BoraPlan — Um dia de cada vez","quantity":1}]}'
+# com frete: acrescente "shipping":{"cep":"01310-100","service_id":1} ao corpo;
+# o servidor re-cota e soma o PAC ao total
 # sem Checkout Integrado habilitado na InfinitePay, o último comando devolve
 # erro 502 — é esperado. Veja "Antes de testar o pagamento" abaixo.
 ```
@@ -53,6 +60,9 @@ curl -X POST http://localhost:3000/api/checkout \
 | `WEBHOOK_URL` | Não | Para onde a InfinitePay avisa o pagamento. Padrão `$PUBLIC_URL/api/webhook/infinitepay` |
 | `ALLOWED_ORIGINS` | Não | Origens que podem chamar a API. Padrão `*` (só para teste local — em produção, colocar só o domínio da vitrine) |
 | `BASE_SHEET_ID` | Não | ID da planilha BASE OPERACIONAL: `1IVxqhzCUCn9T-NiES98DeID0RQXcs1ib3zJ8EhFkJs8` (usado só pelo stub de sincronização) |
+| `MELHOR_ENVIO_TOKEN` | Sim, para frete | Token pessoal do Melhor Envio, gerado em **Integrações > Permissões de acesso** marcando só **Cotação de fretes**. Vale **~30 dias**; ao vencer, gerar outro e trocar no painel do Esteio. **Fica só no servidor, nunca no front-end, no chat ou em arquivo versionado.** Sem ele, `/api/frete` responde 503 e checkout com `shipping` não completa |
+| `CEP_ORIGEM` | Não | CEP de origem das cotações. Padrão `25730740` (Itaipava) |
+| `FRETE_PESO_KG` / `FRETE_ALTURA_CM` / `FRETE_LARGURA_CM` / `FRETE_COMPRIMENTO_CM` | Não | Embalagem típica pronta entrega aprovada pela Paloma em 14/12/2026: `0.5` kg, `6` × `26` × `32` cm (cotação de teste aprovada: Itaipava → SP 01310-100, PAC R$ 23,91 / SEDEX R$ 35,17) |
 
 ## Antes de testar o pagamento — a Paloma precisa fazer no InfinitePay
 
@@ -80,7 +90,11 @@ deploy a cada push; também aceita a imagem Docker (`Dockerfile` incluído).
    cartão para a cobrança em real).
 2. Criar um projeto/serviço apontando para este repositório (ou para a imagem
    Docker), com as variáveis de ambiente da tabela acima — `INFINITE_API_KEY`
-   como **segredo** do painel, nunca em arquivo.
+   e `MELHOR_ENVIO_TOKEN` como **segredos** do painel, nunca em arquivo. O
+   token do Melhor Envio a Paloma gera na conta dela (Integrações >
+   Permissões de acesso, só Cotação de fretes, vale ~30 dias) e cola direto
+   no painel do Esteio — nunca no chat. Depois de salvar, testar
+   `POST /api/frete` com um CEP conhecido e conferir PAC/SEDEX.
 3. O serviço ganha um endereço `*.up.esteio.cloud` com HTTPS. Testar o
    `/health` e o checkout de R$ 1,00 nesse endereço primeiro.
 4. Apontar o domínio: no painel do registrador do domínio

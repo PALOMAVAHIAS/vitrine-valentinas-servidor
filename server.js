@@ -5,8 +5,13 @@
  * O que faz:
  *  - GET  /health                    — saúde do servidor
  *  - GET  /api/products              — catálogo (46 produtos, products.json)
+ *  - POST /api/frete                 — cota frete Correios (PAC/SEDEX) no Melhor
+ *                                        Envio, a partir do CEP de origem da loja
  *  - POST /api/checkout              — cria link do InfinitePay Checkout Integrado
- *                                        com os itens e o total exato do carrinho
+ *                                        com os itens e o total exato do carrinho;
+ *                                        aceita shipping {cep, service_id} opcional
+ *                                        (frete RE-COTADO no servidor, nunca o
+ *                                        preço que vem do navegador)
  *  - POST /api/webhook/infinitepay   — recebe o webhook e confirma via payment_check;
  *                                        só marca o pedido como pago quando paid:true
  *  - GET  /api/products/sync         — STUB: sincronização BASE -> vitrine,
@@ -40,6 +45,7 @@ const crypto = require('crypto');
 const app = express();
 app.use(express.json({ limit: '100kb' }));
 
+// CORS simples: em produção, restrinja ALLOWED_ORIGINS ao domínio da vitrine.
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '*').split(',').map(s => s.trim());
 app.use((req, res, next) => {
   const origin = req.headers.origin;
@@ -63,6 +69,20 @@ const BASE_SHEET_ID = process.env.BASE_SHEET_ID || '1IVxqhzCUCn9T-NiES98DeID0RQX
 const INFINITE_LINKS_URL = 'https://api.checkout.infinitepay.io/links';
 const INFINITE_CHECK_URL = 'https://api.checkout.infinitepay.io/payment_check';
 
+// Frete Correios via Melhor Envio. Token pessoal da Paloma (permissão
+// "Cotação de fretes"), gerado em Integrações > Permissões de acesso no
+// Melhor Envio, vale ~30 dias. Fica SÓ em variável de ambiente do servidor.
+const MELHOR_ENVIO_TOKEN = process.env.MELHOR_ENVIO_TOKEN || '';
+const MELHOR_ENVIO_CALCULATE_URL = 'https://www.melhorenvio.com.br/api/v2/me/shipment/calculate';
+const CEP_ORIGEM = (process.env.CEP_ORIGEM || '25730740').replace(/\D/g, '');
+const FRETE_PACOTE = {
+  weight: Number(process.env.FRETE_PESO_KG || 0.5),
+  height: Number(process.env.FRETE_ALTURA_CM || 6),
+  width: Number(process.env.FRETE_LARGURA_CM || 26),
+  length: Number(process.env.FRETE_COMPRIMENTO_CM || 32),
+};
+const FRETE_SERVICOS = '1,2'; // 1 = PAC, 2 = SEDEX (Correios)
+
 const PRODUCTS_PATH = path.join(__dirname, 'products.json');
 const ORDERS_PATH = path.join(__dirname, 'orders.json');
 
@@ -78,6 +98,7 @@ function saveOrders(orders) {
   fs.writeFileSync(ORDERS_PATH, JSON.stringify(orders, null, 2) + '\n', 'utf8');
 }
 function log(...args) {
+  // Nunca logar a API key nem corpos com segredo.
   console.log(new Date().toISOString(), ...args);
 }
 
@@ -85,11 +106,14 @@ app.get('/health', (req, res) => {
   res.json({ ok: true, service: 'vitrine-valentinas', time: new Date().toISOString() });
 });
 
+// ---------------------------------------------------------------- catálogo
 app.get('/api/products', (req, res) => {
   const catalog = loadProducts();
   res.json(catalog);
 });
 
+// ------------------------------------------------- sincronização com a BASE
+// STUB — NÃO IMPLEMENTADO. Ver README.md ("Integração BASE -> vitrine").
 app.get('/api/products/sync', (req, res) => {
   res.status(501).json({
     status: 'NOT_IMPLEMENTED',
@@ -120,15 +144,95 @@ app.get('/api/products/sync', (req, res) => {
   });
 });
 
+// ------------------------------------------------------------------- frete
+function normalizarCep(cep) {
+  return String(cep == null ? '' : cep).replace(/\D/g, '');
+}
+
+// Cota PAC/SEDEX no Melhor Envio. Devolve [{service_id, name, price_cents,
+// delivery_min_days, delivery_max_days}]. Erros vêm com .statusHttp para a
+// rota responder sem vazar token nem corpo bruto da resposta.
+async function cotarFrete(cepDestino) {
+  if (!MELHOR_ENVIO_TOKEN) {
+    const err = new Error('Frete não configurado no servidor (MELHOR_ENVIO_TOKEN ausente).');
+    err.statusHttp = 503;
+    throw err;
+  }
+  const payload = {
+    from: { postal_code: CEP_ORIGEM },
+    to: { postal_code: cepDestino },
+    package: FRETE_PACOTE,
+    services: FRETE_SERVICOS,
+  };
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  let response;
+  try {
+    response = await fetch(MELHOR_ENVIO_CALCULATE_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${MELHOR_ENVIO_TOKEN}`,
+        'User-Agent': 'Atelie Criativo Valentinas (vitrine) - ateliecriativovalentinas.com.br',
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+  } catch (err) {
+    const falha = new Error('Não foi possível cotar o frete agora. Tente novamente.');
+    falha.statusHttp = 502;
+    falha.cause = err;
+    throw falha;
+  } finally {
+    clearTimeout(timeout);
+  }
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !Array.isArray(data)) {
+    log('Melhor Envio calculate falhou:', response.status);
+    const falha = new Error('Não foi possível cotar o frete agora. Tente novamente.');
+    falha.statusHttp = 502;
+    throw falha;
+  }
+  return data
+    .filter(s => s && !s.error && s.price != null)
+    .map(s => ({
+      service_id: s.id,
+      name: s.name,
+      price_cents: Math.round(Number(s.custom_price != null ? s.custom_price : s.price) * 100),
+      delivery_min_days: s.delivery_range ? s.delivery_range.min : s.delivery_time,
+      delivery_max_days: s.delivery_range ? s.delivery_range.max : s.delivery_time,
+    }));
+}
+
+app.post('/api/frete', async (req, res) => {
+  const cep = normalizarCep(req.body && req.body.cep);
+  if (!/^\d{8}$/.test(cep)) {
+    return res.status(400).json({ error: 'CEP inválido: envie {cep} com 8 dígitos (com ou sem hífen).' });
+  }
+  try {
+    const opcoes = await cotarFrete(cep);
+    if (opcoes.length === 0) {
+      return res.status(502).json({ error: 'Nenhuma opção de frete dos Correios para este CEP.' });
+    }
+    res.json({ cep, options: opcoes });
+  } catch (err) {
+    res.status(err.statusHttp || 502).json({ error: err.message });
+  }
+});
+
+// ---------------------------------------------------------------- checkout
 app.post('/api/checkout', async (req, res) => {
   try {
-    const { items, customer } = req.body || {};
+    const { items, customer, shipping } = req.body || {};
     if (!Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ error: 'Carrinho vazio: envie items: [{name, quantity}]' });
     }
     if (items.length > 50) {
       return res.status(400).json({ error: 'Carrinho com itens demais (máx. 50 linhas).' });
     }
+
+    // Preço SEMPRE conferido contra o catálogo — o que vem do navegador não vale.
     const catalog = loadProducts().products;
     const byName = new Map(catalog.map(p => [p.name, p]));
     const infiniteItems = [];
@@ -148,10 +252,37 @@ app.post('/api/checkout', async (req, res) => {
       infiniteItems.push({ description: product.name, quantity, price: product.price_cents });
       totalCents += product.price_cents * quantity;
     }
-    if (totalCents < 100) {
+    if (totalCents < 100) { // mínimo da InfinitePay: R$ 1,00
       return res.status(400).json({ error: 'Total mínimo do pedido: R$ 1,00.' });
     }
+
+    // Frete opcional: RE-COTA no servidor — preço de frete vindo do
+    // navegador nunca é aceito. Sem shipping, o comportamento é o de antes
+    // (retirada / sem frete).
+    let frete = null;
+    if (shipping != null) {
+      const cep = normalizarCep(shipping.cep);
+      const serviceId = Number(shipping.service_id);
+      if (!/^\d{8}$/.test(cep) || !Number.isInteger(serviceId)) {
+        return res.status(400).json({ error: 'Frete inválido: envie shipping: {cep (8 dígitos), service_id (1=PAC, 2=SEDEX)}.' });
+      }
+      let opcoes;
+      try {
+        opcoes = await cotarFrete(cep);
+      } catch (err) {
+        return res.status(err.statusHttp || 502).json({ error: err.message });
+      }
+      const escolhida = opcoes.find(o => o.service_id === serviceId);
+      if (!escolhida) {
+        return res.status(400).json({ error: 'Serviço de frete indisponível para este CEP.' });
+      }
+      frete = { cep, service_id: escolhida.service_id, name: escolhida.name, price_cents: escolhida.price_cents };
+      infiniteItems.push({ description: `Frete Correios ${escolhida.name}`, quantity: 1, price: escolhida.price_cents });
+      totalCents += escolhida.price_cents;
+    }
+
     const orderNsu = `VAL-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+
     const payload = {
       handle: INFINITE_HANDLE,
       items: infiniteItems,
@@ -166,8 +297,10 @@ app.post('/api/checkout', async (req, res) => {
         ...(customer.phone_number ? { phone_number: String(customer.phone_number).slice(0, 20) } : {}),
       };
     }
+
     const headers = { 'Content-Type': 'application/json' };
-    if (INFINITE_API_KEY) headers['X-Api-Key'] = INFINITE_API_KEY;
+    if (INFINITE_API_KEY) headers['X-Api-Key'] = INFINITE_API_KEY; // só no servidor, nunca no front
+
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
     let response;
@@ -186,18 +319,26 @@ app.post('/api/checkout', async (req, res) => {
       log('InfinitePay /links falhou:', response.status, data && data.message ? data.message : 'sem URL de checkout na resposta');
       return res.status(502).json({ error: 'Não foi possível criar o link de pagamento na InfinitePay. Tente novamente.' });
     }
+
     const orders = loadOrders();
     orders.push({
       order_nsu: orderNsu,
       status: 'created',
       total_cents: totalCents,
       items: infiniteItems,
+      ...(frete ? { shipping: { cep: frete.cep, service_id: frete.service_id, service_name: frete.name, frete_cents: frete.price_cents } } : {}),
       checkout_url: data.url,
       created_at: new Date().toISOString(),
     });
     saveOrders(orders);
     log(`Pedido ${orderNsu} criado: R$ ${(totalCents / 100).toFixed(2)} (${infiniteItems.length} itens)`);
-    res.json({ checkout_url: data.url, order_nsu: orderNsu, total_cents: totalCents });
+
+    res.json({
+      checkout_url: data.url,
+      order_nsu: orderNsu,
+      total_cents: totalCents,
+      ...(frete ? { shipping: { cep: frete.cep, service_id: frete.service_id, service_name: frete.name, frete_cents: frete.price_cents } } : {}),
+    });
   } catch (err) {
     log('Erro em /api/checkout:', err.message);
     if (err && err.name === 'AbortError') {
@@ -207,19 +348,27 @@ app.post('/api/checkout', async (req, res) => {
   }
 });
 
+// ----------------------------------------------------------------- webhook
 app.post('/api/webhook/infinitepay', async (req, res) => {
   try {
     const body = req.body || {};
+    // Campos usuais do webhook: slug (fatura), order_nsu, transaction_nsu.
     const { slug, order_nsu, transaction_nsu } = body;
     log(`Webhook recebido: order_nsu=${order_nsu || '?'} slug=${slug || '?'}`);
+
     if (!order_nsu || !slug) {
+      // Sem identificar o pedido, não há o que confirmar — responde 200 para
+      // a InfinitePay não ficar repetindo, e registra o ocorrido.
       log('Webhook sem order_nsu/slug; ignorado.');
       return res.status(200).json({ ok: true, verified: false, reason: 'missing order_nsu/slug' });
     }
+
+    // O webhook NÃO tem assinatura: a confirmação de verdade é o payment_check.
     const checkPayload = { handle: INFINITE_HANDLE, order_nsu, slug };
     if (transaction_nsu) checkPayload.transaction_nsu = transaction_nsu;
     const checkHeaders = { 'Content-Type': 'application/json' };
     if (INFINITE_API_KEY) checkHeaders['X-Api-Key'] = INFINITE_API_KEY;
+
     let paid = false;
     try {
       const checkController = new AbortController();
@@ -241,6 +390,7 @@ app.post('/api/webhook/infinitepay', async (req, res) => {
     } catch (err) {
       log(`payment_check falhou (rede): order_nsu=${order_nsu} ${err.message}`);
     }
+
     const orders = loadOrders();
     const order = orders.find(o => o.order_nsu === order_nsu);
     if (order) {
@@ -253,6 +403,7 @@ app.post('/api/webhook/infinitepay', async (req, res) => {
       saveOrders(orders);
     }
     log(`Pedido ${order_nsu}: ${paid ? 'PAGO' : 'pagamento NÃO confirmado'}`);
+    // 200 sempre: a InfinitePay repete o webhook quando recebe 400.
     return res.status(200).json({ ok: true, verified: paid });
   } catch (err) {
     log('Erro em /api/webhook/infinitepay:', err.message);
