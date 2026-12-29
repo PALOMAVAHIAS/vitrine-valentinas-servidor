@@ -411,7 +411,41 @@ app.post('/api/webhook/infinitepay', async (req, res) => {
   }
 });
 
+// Feed de produtos para a sacolinha do Instagram/Facebook (Meta Commerce).
+app.get('/feed-meta.xml', (req, res) => {
+  const base = 'https://www.ateliecriativovalentinas.com.br';
+  const items = JSON.parse(fs.readFileSync(path.join(__dirname, 'catalogo-meta.json'), 'utf8'));
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const xmlItems = items.map(p => `    <item>
+      <g:id>${esc(p.id)}</g:id>
+      <g:title>${esc(p.title)}</g:title>
+      <g:description>${esc(p.description)}</g:description>
+      <g:link>${base}/produto/${esc(p.id)}</g:link>
+      <g:image_link>${base}/${esc(p.image)}</g:image_link>
+${(p.images || []).map(i => `      <g:additional_image_link>${base}/${esc(i)}</g:additional_image_link>`).join('\n')}
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>${p.price.toFixed(2)} BRL</g:price>
+      <g:brand>Valentinas</g:brand>
+    </item>`).join('\n');
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Ateliê Criativo Valentinas</title>
+    <link>${base}</link>
+    <description>Papelaria criativa e presentes personalizados — Papel, Cola e Carinho!</description>
+${xmlItems}
+  </channel>
+</rss>`);
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
+
+// Páginas da vitrine: produto (sacolinha) e checkout (Meta) abrem a mesma vitrine.
+app.get(['/produto/:id', '/checkout'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
 
 app.use((req, res) => res.status(404).json({ error: 'Rota não encontrada.' }));
 

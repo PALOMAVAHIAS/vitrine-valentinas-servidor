@@ -1,0 +1,200 @@
+[
+  {
+    "id": "caneca-capivara",
+    "title": "Caneca Capivara — Depois do café, eu me expresso",
+    "description": "Caneca de cerâmica com capivarinha tomando café: na frente, “Depois do café eu me expresso”; no verso, “Eu amo capivara”. Presente certeiro pra quem ama café (e capivaras).",
+    "price": 47,
+    "image": "assets/caneca.jpg",
+    "images": [
+      "assets/caneca-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes",
+    "title": "Blind Notes Nostalgia — Meninas Superpoderosas",
+    "description": "Saquinho surpresa da Coleção Nostalgia: dentro tem 1 bloquinho inteligente surpresa das Meninas Superpoderosas, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes.jpg",
+    "images": [
+      "assets/blind-notes-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes-patolino",
+    "title": "Blind Notes Nostalgia — Patolino",
+    "description": "Saquinho surpresa da Coleção Nostalgia, tema Patolino: dentro tem 1 bloquinho inteligente surpresa, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes-patolino.jpg",
+    "images": [
+      "assets/blind-notes-patolino-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes-penelope-charmosa",
+    "title": "Blind Notes Nostalgia — Penélope Charmosa",
+    "description": "Saquinho surpresa da Coleção Nostalgia, tema Penélope Charmosa: dentro tem 1 bloquinho inteligente surpresa, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes-penelope-charmosa.jpg",
+    "images": [
+      "assets/blind-notes-penelope-charmosa-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes-popeye",
+    "title": "Blind Notes Nostalgia — Popeye",
+    "description": "Saquinho surpresa da Coleção Nostalgia, tema Popeye: dentro tem 1 bloquinho inteligente surpresa, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes-popeye.jpg",
+    "images": [
+      "assets/blind-notes-popeye-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes-taz-mania",
+    "title": "Blind Notes Nostalgia — Taz Mania",
+    "description": "Saquinho surpresa da Coleção Nostalgia, tema Taz Mania: dentro tem 1 bloquinho inteligente surpresa, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes-taz-mania.jpg",
+    "images": [
+      "assets/blind-notes-taz-mania-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes-pato-donald",
+    "title": "Blind Notes Nostalgia — Pato Donald",
+    "description": "Saquinho surpresa da Coleção Nostalgia, tema Pato Donald: dentro tem 1 bloquinho inteligente surpresa, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes-pato-donald.jpg",
+    "images": [
+      "assets/blind-notes-pato-donald-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes-snoopy",
+    "title": "Blind Notes Nostalgia — Snoopy",
+    "description": "Saquinho surpresa da Coleção Nostalgia, tema Snoopy: dentro tem 1 bloquinho inteligente surpresa, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes-snoopy.jpg",
+    "images": [
+      "assets/blind-notes-snoopy-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes-pinky-e-o-cerebro",
+    "title": "Blind Notes Nostalgia — Pinky e o Cérebro",
+    "description": "Saquinho surpresa da Coleção Nostalgia, tema Pinky e o Cérebro: dentro tem 1 bloquinho inteligente surpresa, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes-pinky-e-o-cerebro.jpg",
+    "images": [
+      "assets/blind-notes-pinky-e-o-cerebro-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes-doug-funnie",
+    "title": "Blind Notes Nostalgia — Doug Funnie",
+    "description": "Saquinho surpresa da Coleção Nostalgia, tema Doug Funnie: dentro tem 1 bloquinho inteligente surpresa, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes-doug-funnie.jpg",
+    "images": [
+      "assets/blind-notes-doug-funnie-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes-olivia-palito",
+    "title": "Blind Notes Nostalgia — Olívia Palito",
+    "description": "Saquinho surpresa da Coleção Nostalgia, tema Olívia Palito: dentro tem 1 bloquinho inteligente surpresa, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes-olivia-palito.jpg",
+    "images": [
+      "assets/blind-notes-olivia-palito-verso.jpg"
+    ]
+  },
+  {
+    "id": "blind-notes-pantera-cor-de-rosa",
+    "title": "Blind Notes Nostalgia — Pantera Cor-de-Rosa",
+    "description": "Saquinho surpresa da Coleção Nostalgia, tema Pantera Cor-de-Rosa: dentro tem 1 bloquinho inteligente surpresa, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    "price": 49.9,
+    "image": "assets/blind-notes-pantera-cor-de-rosa.jpg",
+    "images": [
+      "assets/blind-notes-pantera-cor-de-rosa-verso.jpg"
+    ]
+  },
+  {
+    "id": "marca-texto",
+    "title": "Kit Marca-Texto 6 Cores — I Like To",
+    "description": "Kit com 6 mini marca-textos em tons pastel, cada um com um bichinho fofo. Pra deixar o planner e o caderno todos coloridinhos.",
+    "price": 19.9,
+    "image": "assets/marca-texto.jpg",
+    "images": [
+      "assets/marca-texto-verso.jpg"
+    ]
+  },
+  {
+    "id": "borracha-crispy",
+    "title": "Borracha Crispy Tris — Potinho com 8 unidades",
+    "description": "Potinho divertido em formato de copo de frango frito, com 8 borrachinhas de coxinha crocante dentro. Sucesso garantido no estojo!",
+    "price": 19.9,
+    "image": "assets/borracha.jpg",
+    "images": [
+      "assets/borracha-topo.jpg"
+    ]
+  },
+  {
+    "id": "brochinho",
+    "title": "Brochinho Surpresa Valentinas",
+    "description": "Broche colecionável surpresa de 25 mm, criação da Valentinas: são 10 coleções pra completar — Mundo Mágico, Bem Menininhas, Fofurices Kawaii, Geek, K-pop, Good Vibes, Esportes, Religiosas e Girl Power. Achou um raro? Ele vale vale-compras na loja!",
+    "price": 7.9,
+    "image": "assets/brochinho.jpg",
+    "images": [
+      "assets/brochinho-colecoes.jpg"
+    ]
+  },
+  {
+    "id": "agenda-pooh",
+    "title": "Agenda Ursinho Pooh",
+    "description": "Agenda A5 com capa do Ursinho Pooh em aquarela, wire-o e aquele jeitinho de dois cadernos sobrepostos dos mockups do Bindylab.",
+    "price": 79.9,
+    "image": "assets/agenda-pooh.jpg",
+    "images": []
+  },
+  {
+    "id": "boraplan",
+    "title": "BoraPlan — Um dia de cada vez",
+    "description": "Bloquinho BoraPlan com gatinho dorminhoco entre flores: 30 páginas, 14×20 cm, em papel offset 75g. Pra planejar sem pressa.",
+    "price": 14.9,
+    "image": "assets/boraplan.jpg",
+    "images": []
+  },
+  {
+    "id": "caderno-holografico",
+    "title": "Caderno A5 Holográfico",
+    "description": "Caderno A5 com capa holográfica divertida: “Como deseja fazer o dia acontecer hoje?” — com foco ou no improviso, você escolhe.",
+    "price": 44.9,
+    "image": "assets/caderno-holografico.jpg",
+    "images": []
+  },
+  {
+    "id": "agenda-snoop",
+    "title": "Agenda Snoop A5",
+    "description": "Agenda A5 rosa com a turminha do Snoopy em quadrinhos aquarelados. Pra começar 2027 com tudo organizadinho.",
+    "price": 79.9,
+    "image": "assets/agenda-snoop.jpg",
+    "images": []
+  },
+  {
+    "id": "calendario-snoop",
+    "title": "Calendário Snoop A6",
+    "description": "Calendário de mesa A6 2027 com Snoopy, Charlie Brown, Lucy, Linus e Woodstock em rosa. Companhia fofa pra mesa o ano inteiro.",
+    "price": 24.9,
+    "image": "assets/calendario-snoop.jpg",
+    "images": []
+  },
+  {
+    "id": "planner-slim",
+    "title": "Planner Slim",
+    "description": "Planner Slim A5 clássico 2027 com capinha de doguinho.",
+    "price": 65.9,
+    "image": "assets/planner-slim-dog.jpg",
+    "images": []
+  }
+]
