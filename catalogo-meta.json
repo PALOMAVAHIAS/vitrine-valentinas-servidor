@@ -196,5 +196,229 @@
     "price": 65.9,
     "image": "assets/planner-slim-dog.jpg",
     "images": []
+  },
+  {
+    "id": "planner-a5-pooh",
+    "title": "PLANNER A5 URSINHO POOH",
+    "description": "PLANNER A5 URSINHO POOH",
+    "price": 79.9,
+    "image": "assets/mockups/planner-a5-pooh.jpg",
+    "images": []
+  },
+  {
+    "id": "caderno-a5-pooh",
+    "title": "CADERNO A5 URSINHO POOH",
+    "description": "CADERNO A5 URSINHO POOH",
+    "price": 67.9,
+    "image": "assets/mockups/caderno-a5-pooh.jpg",
+    "images": []
+  },
+  {
+    "id": "bloco-a6-pooh",
+    "title": "BLOCO A6 TURMA POOH",
+    "description": "BLOCO A6 TURMA POOH",
+    "price": 26.9,
+    "image": "assets/mockups/bloco-a6-pooh.jpg",
+    "images": []
+  },
+  {
+    "id": "calendario-turma-pooh",
+    "title": "CALENDARIO TURMA POOH",
+    "description": "CALENDARIO TURMA POOH",
+    "price": 24.9,
+    "image": "assets/mockups/calendario-turma-pooh.jpg",
+    "images": []
+  },
+  {
+    "id": "calendario-minizinho-pooh",
+    "title": "CALENDÁRIO MINIZINHO POOH",
+    "description": "CALENDÁRIO MINIZINHO POOH",
+    "price": 15.9,
+    "image": "assets/mockups/calendario-minizinho-pooh.jpg",
+    "images": []
+  },
+  {
+    "id": "mini-planner-pooh",
+    "title": "MINI PLANNER POOH",
+    "description": "MINI PLANNER POOH",
+    "price": 37.9,
+    "image": "assets/mockups/mini-planner-pooh.jpg",
+    "images": []
+  },
+  {
+    "id": "planner-snoop-a5",
+    "title": "PLANNER SNOOP A5",
+    "description": "PLANNER SNOOP A5",
+    "price": 79.9,
+    "image": "assets/mockups/planner-snoop-a5.jpg",
+    "images": []
+  },
+  {
+    "id": "caderno-snoop-a5",
+    "title": "CADERNO SNOOP A5",
+    "description": "CADERNO SNOOP A5",
+    "price": 59.9,
+    "image": "assets/mockups/caderno-snoop-a5.jpg",
+    "images": []
+  },
+  {
+    "id": "bloquinho-a6-snoop",
+    "title": "BLOQUINHO A6 SNOOP",
+    "description": "BLOQUINHO A6 SNOOP",
+    "price": 26.9,
+    "image": "assets/mockups/bloquinho-a6-snoop.jpg",
+    "images": []
+  },
+  {
+    "id": "mini-calendario-snoop",
+    "title": "MINI CALENDÁRIO SNOOP",
+    "description": "MINI CALENDÁRIO SNOOP",
+    "price": 15.9,
+    "image": "assets/mockups/mini-calendario-snoop.jpg",
+    "images": []
+  },
+  {
+    "id": "mini-planner-snoop",
+    "title": "MINI PLANNER SNOOP",
+    "description": "MINI PLANNER SNOOP",
+    "price": 37.9,
+    "image": "assets/mockups/mini-planner-snoop.jpg",
+    "images": []
+  },
+  {
+    "id": "agenda-pequeno-principe",
+    "title": "AGENDA A5 PEQUENO PRÍNCIPE",
+    "description": "AGENDA A5 PEQUENO PRÍNCIPE",
+    "price": 79.9,
+    "image": "assets/mockups/agenda-pequeno-principe.jpg",
+    "images": []
+  },
+  {
+    "id": "planner-pequeno-principe",
+    "title": "PLANNER A5 PEQUENO PRÍNCIPE",
+    "description": "PLANNER A5 PEQUENO PRÍNCIPE",
+    "price": 79.9,
+    "image": "assets/mockups/planner-pequeno-principe.jpg",
+    "images": []
+  },
+  {
+    "id": "caderno-pequeno-principe",
+    "title": "CADERNO A5 PEQUENO PRÍNCIPE",
+    "description": "CADERNO A5 PEQUENO PRÍNCIPE",
+    "price": 67.9,
+    "image": "assets/mockups/caderno-pequeno-principe.jpg",
+    "images": []
+  },
+  {
+    "id": "bloco-pequeno-principe",
+    "title": "BLOCO A6 PEQUENO PRINCÍPE",
+    "description": "BLOCO A6 PEQUENO PRINCÍPE",
+    "price": 26.9,
+    "image": "assets/mockups/bloco-pequeno-principe.jpg",
+    "images": []
+  },
+  {
+    "id": "mini-calendario-pequeno-principe",
+    "title": "MINI CALENDÁRIO PEQUENO PRÍNCIPE",
+    "description": "MINI CALENDÁRIO PEQUENO PRÍNCIPE",
+    "price": 15.9,
+    "image": "assets/mockups/mini-calendario-pequeno-principe.jpg",
+    "images": []
+  },
+  {
+    "id": "agenda-2027-nil",
+    "title": "AGENDA 2027 1DPP NIL",
+    "description": "AGENDA 2027 1DPP NIL",
+    "price": 123.9,
+    "image": "assets/mockups/agenda-2027-nil.jpg",
+    "images": []
+  },
+  {
+    "id": "planner-slim-cat",
+    "title": "PLANNER SLIM CAT",
+    "description": "PLANNER SLIM CAT",
+    "price": 65.9,
+    "image": "assets/mockups/planner-slim-cat.jpg",
+    "images": []
+  },
+  {
+    "id": "planner-slim-cerejinha",
+    "title": "PLANNER SLIM CEREJINHA",
+    "description": "PLANNER SLIM CEREJINHA",
+    "price": 65.9,
+    "image": "assets/mockups/planner-slim-cerejinha.jpg",
+    "images": []
+  },
+  {
+    "id": "planner-semanal-muclub",
+    "title": "PLANNER SEMANAL MUCLUB",
+    "description": "PLANNER SEMANAL MUCLUB",
+    "price": 89.9,
+    "image": "assets/mockups/planner-semanal-muclub.jpg",
+    "images": []
+  },
+  {
+    "id": "planner-diario-muclub",
+    "title": "PLANNER DIÁRIO MUCLUB",
+    "description": "PLANNER DIÁRIO MUCLUB",
+    "price": 89.9,
+    "image": "assets/mockups/planner-diario-muclub.jpg",
+    "images": []
+  },
+  {
+    "id": "mini-calendario-muclub",
+    "title": "MINI CALENDÁRIO MUCLUB",
+    "description": "MINI CALENDÁRIO MUCLUB",
+    "price": 22.9,
+    "image": "assets/mockups/mini-calendario-muclub.jpg",
+    "images": []
+  },
+  {
+    "id": "calendario-mesa-muclub",
+    "title": "CALENDÁRIO DE MESA A6 MUCLUB",
+    "description": "CALENDÁRIO DE MESA A6 MUCLUB",
+    "price": 33.9,
+    "image": "assets/mockups/calendario-mesa-muclub.jpg",
+    "images": []
+  },
+  {
+    "id": "planner-modular",
+    "title": "PLANNER MODULAR 4 EM 1",
+    "description": "PLANNER MODULAR 4 EM 1",
+    "price": 79.9,
+    "image": "assets/mockups/planner-modular.jpg",
+    "images": []
+  },
+  {
+    "id": "boraplan-brilhe",
+    "title": "BoraPlan — Brilhe do seu jeito",
+    "description": "BoraPlan — Brilhe do seu jeito",
+    "price": 14.9,
+    "image": "assets/mockups/boraplan-brilhe.jpg",
+    "images": []
+  },
+  {
+    "id": "agenda-frida",
+    "title": "AGENDA PERMANENTE FRIDA",
+    "description": "AGENDA PERMANENTE FRIDA",
+    "price": 92.9,
+    "image": "assets/mockups/agenda-frida.jpg",
+    "images": []
+  },
+  {
+    "id": "boraplan-dias-leves",
+    "title": "BoraPlan — dias leves",
+    "description": "BoraPlan — dias leves",
+    "price": 14.9,
+    "image": "assets/mockups/boraplan-dias-leves.jpg",
+    "images": []
+  },
+  {
+    "id": "boraplan-fe",
+    "title": "BoraPlan — planeje com fé, siga com leveza",
+    "description": "BoraPlan — planeje com fé, siga com leveza",
+    "price": 14.9,
+    "image": "assets/mockups/boraplan-fe.jpg",
+    "images": []
   }
 ]
