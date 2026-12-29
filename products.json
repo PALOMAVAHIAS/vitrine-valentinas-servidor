@@ -1,6 +1,6 @@
 {
   "generated_from": "workspace/ordena-importacao-bindylab-33-produtos.xlsx (31) + Ordena original 13 + 2 BoraPlan extras, conferido 08/12/2026. Preços exatos, sem invenção.",
-  "count": 45,
+  "count": 55,
   "currency": "BRL",
   "products": [
     {
@@ -27,6 +27,116 @@
     },
     {
       "name": "Blind Notes Nostalgia — Meninas Superpoderosas",
+      "price_brl": 49.9,
+      "price_cents": 4990,
+      "category": null,
+      "stock": 54,
+      "sku": "PAP000720",
+      "description": null,
+      "price_from": false,
+      "customizable": false
+    },
+    {
+      "name": "Blind Notes Nostalgia — Patolino",
+      "price_brl": 49.9,
+      "price_cents": 4990,
+      "category": null,
+      "stock": 54,
+      "sku": "PAP000720",
+      "description": null,
+      "price_from": false,
+      "customizable": false
+    },
+    {
+      "name": "Blind Notes Nostalgia — Penélope Charmosa",
+      "price_brl": 49.9,
+      "price_cents": 4990,
+      "category": null,
+      "stock": 54,
+      "sku": "PAP000720",
+      "description": null,
+      "price_from": false,
+      "customizable": false
+    },
+    {
+      "name": "Blind Notes Nostalgia — Popeye",
+      "price_brl": 49.9,
+      "price_cents": 4990,
+      "category": null,
+      "stock": 54,
+      "sku": "PAP000720",
+      "description": null,
+      "price_from": false,
+      "customizable": false
+    },
+    {
+      "name": "Blind Notes Nostalgia — Taz Mania",
+      "price_brl": 49.9,
+      "price_cents": 4990,
+      "category": null,
+      "stock": 54,
+      "sku": "PAP000720",
+      "description": null,
+      "price_from": false,
+      "customizable": false
+    },
+    {
+      "name": "Blind Notes Nostalgia — Pato Donald",
+      "price_brl": 49.9,
+      "price_cents": 4990,
+      "category": null,
+      "stock": 54,
+      "sku": "PAP000720",
+      "description": null,
+      "price_from": false,
+      "customizable": false
+    },
+    {
+      "name": "Blind Notes Nostalgia — Snoopy",
+      "price_brl": 49.9,
+      "price_cents": 4990,
+      "category": null,
+      "stock": 54,
+      "sku": "PAP000720",
+      "description": null,
+      "price_from": false,
+      "customizable": false
+    },
+    {
+      "name": "Blind Notes Nostalgia — Pinky e o Cérebro",
+      "price_brl": 49.9,
+      "price_cents": 4990,
+      "category": null,
+      "stock": 54,
+      "sku": "PAP000720",
+      "description": null,
+      "price_from": false,
+      "customizable": false
+    },
+    {
+      "name": "Blind Notes Nostalgia — Doug Funnie",
+      "price_brl": 49.9,
+      "price_cents": 4990,
+      "category": null,
+      "stock": 54,
+      "sku": "PAP000720",
+      "description": null,
+      "price_from": false,
+      "customizable": false
+    },
+    {
+      "name": "Blind Notes Nostalgia — Olívia Palito",
+      "price_brl": 49.9,
+      "price_cents": 4990,
+      "category": null,
+      "stock": 54,
+      "sku": "PAP000720",
+      "description": null,
+      "price_from": false,
+      "customizable": false
+    },
+    {
+      "name": "Blind Notes Nostalgia — Pantera Cor-de-Rosa",
       "price_brl": 49.9,
       "price_cents": 4990,
       "category": null,
