@@ -411,6 +411,8 @@ app.post('/api/webhook/infinitepay', async (req, res) => {
   }
 });
 
+app.use(express.static(path.join(__dirname, 'public')));
+
 app.use((req, res) => res.status(404).json({ error: 'Rota não encontrada.' }));
 
 app.listen(PORT, '0.0.0.0', () => {
