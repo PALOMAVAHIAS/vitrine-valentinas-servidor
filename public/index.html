@@ -283,6 +283,7 @@
       <span>Preços de loja física. Disponibilidade confirmada no atendimento.</span>
     </div>
   </div>
+<p style="text-align:center"><a href="/politicas.html">Entrega, troca, devolução e privacidade</a></p>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dlg-titulo">
@@ -1090,6 +1091,28 @@ document.getElementById("dlg-add").addEventListener("click", function(){
 
 render();
 renderCarrinho();
+
+// Sacolinha do Instagram/Facebook: /produto/<id> abre o produto;
+// /checkout?products=id:qtd,id:qtd monta o carrinho e abre a finalização.
+(function(){
+  var m = location.pathname.match(/^\/produto\/(.+)$/);
+  if (m){
+    var p = PRODUTOS.filter(function(x){ return x.id === decodeURIComponent(m[1]); })[0];
+    if (p) abrir(p);
+    return;
+  }
+  var q = new URLSearchParams(location.search).get("products");
+  if (q){
+    q.split(",").forEach(function(par){
+      var partes = par.split(":");
+      var item = PRODUTOS.filter(function(x){ return x.id === partes[0]; })[0];
+      var qtd = Math.max(1, parseInt(partes[1] || "1", 10) || 1);
+      if (item && item.preco !== null) carrinho[item.id] = (carrinho[item.id] || 0) + qtd;
+    });
+    renderCarrinho();
+    abrirCarrinho();
+  }
+})();
 </script>
 </body>
 </html>
