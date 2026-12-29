@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Vitrine Valentinas — Papel, Cola e Carinho!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFF8EE; --surface:#FFFFFF; --surface2:#F6EFFC;
+    --ink:#2E2440; --ink-soft:#6B5F7E; --line:#EADCF7;
+    --purple:#8B5CF6; --purple-deep:#6D28D9; --lilac:#B98FD9;
+    --yellow:#FFD156; --yellow-soft:#FFF1C4; --pink:#F7A8C6;
+    --chip:#F2EAFB; --shadow:0 10px 30px rgba(139,92,246,.13);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1C1626; --surface:#2A2138; --surface2:#332A47;
+      --ink:#F4EFFB; --ink-soft:#CDBEE6; --line:#453A5E;
+      --purple:#B98FD9; --purple-deep:#E2CFF8; --lilac:#8B5CF6;
+      --yellow:#FFD156; --yellow-soft:#4A3D14; --pink:#F7A8C6;
+      --chip:#3A2E52; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important; animation:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:16px;line-height:1.5}
+  img{display:block;max-width:100%}
+  button,[role="button"],select,input{font:inherit}
+  button,select,input[type="search"]{min-height:44px}
+  a{color:var(--purple-deep)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:8px}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* ---------- header ---------- */
+  header.topo{padding:30px 0 8px}
+  .marca{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .marca-esq{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .logo{display:block;width:min(330px,80vw);height:auto;background:#FFF8EE;border-radius:22px;padding:12px 18px;box-shadow:var(--shadow)}
+  .selo-marca{width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid var(--lilac);box-shadow:var(--shadow);flex:none;background:#fff}
+  @media (max-width:560px){ .selo-marca{width:88px;height:88px} .logo{width:min(280px,74vw)} }
+  .slogan{font-weight:800;color:var(--ink);margin-top:10px}
+  .slogan span{color:var(--purple-deep)}
+  .onde{color:var(--ink-soft);font-size:.95rem;margin-top:2px}
+  .social{display:flex;gap:8px;flex-wrap:wrap}
+  .social a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;box-shadow:var(--shadow)}
+  .social a:hover{border-color:var(--lilac)}
+  .social svg{width:17px;height:17px;fill:var(--purple);flex:none}
+
+  .chamada{margin:22px 0 6px;background:var(--purple-deep);color:#fff;border-radius:var(--radius);padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  @media (prefers-color-scheme: dark){ .chamada{background:#3A2A57} }
+  .chamada p{margin:0;font-family:"Baloo 2",cursive;font-size:clamp(1.25rem,3.4vw,1.7rem);font-weight:700;line-height:1.25;flex:1 1 300px}
+  .chamada small{display:block;font-family:"Nunito",sans-serif;font-weight:600;font-size:.95rem;opacity:.92;margin-top:6px;line-height:1.45}
+  .chamada .selo{flex:0 1 auto;max-width:100%;text-align:center;background:var(--yellow);color:#3A2A00;font-weight:800;border-radius:999px;padding:9px 16px;font-size:.9rem}
+
+  /* ---------- controls ---------- */
+  .controles{position:sticky;top:0;z-index:20;background:var(--bg);padding:16px 0 10px}
+  .busca{display:flex;gap:10px;flex-wrap:wrap}
+  .busca .campo{flex:1 1 240px;position:relative}
+  .busca input[type="search"]{width:100%;padding:10px 14px 10px 42px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  .busca .campo svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;fill:var(--ink-soft);pointer-events:none}
+  .busca select{padding:10px 36px 10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;max-width:100%}
+  .cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .cat{min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;cursor:pointer}
+  .cat[aria-pressed="true"]{background:var(--purple-deep);border-color:var(--purple-deep);color:#fff}
+  @media (prefers-color-scheme: dark){ .cat[aria-pressed="true"]{color:#241733} }
+  .contagem{color:var(--ink-soft);font-size:.92rem;margin:12px 2px 0}
+
+  /* ---------- grid ---------- */
+  .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:14px 0 10px}
+  @media (max-width:560px){ .grade{grid-template-columns:repeat(2,1fr);gap:12px} }
+  @media (max-width:360px){ .grade{grid-template-columns:1fr} }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:left;padding:0;cursor:pointer;color:var(--ink);width:100%}
+  .card:hover{border-color:var(--lilac)}
+  .card .foto{position:relative;aspect-ratio:4/3.4;background:var(--surface2)}
+  .card .foto img{width:100%;height:100%;object-fit:cover}
+  .card .foto .fonte{position:absolute;left:10px;bottom:10px;background:rgba(46,36,64,.82);color:#fff;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+  .card .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .card .tag{align-self:flex-start;background:var(--chip);color:var(--purple-deep);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:999px}
+  @media (prefers-color-scheme: dark){ .card .tag{color:var(--purple-deep)} }
+  .card h3{font-family:"Baloo 2",cursive;font-size:1.13rem;line-height:1.2;margin:2px 0 0;font-weight:700}
+  .card .desc{color:var(--ink-soft);font-size:.88rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .rodape{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .preco{font-family:"Baloo 2",cursive;font-weight:800;font-size:1.25rem;color:var(--ink)}
+  .preco.consulta{font-size:.95rem;color:var(--purple-deep);font-family:"Nunito",sans-serif}
+  .ver{flex:none;width:44px;height:44px;border-radius:50%;background:var(--purple-deep);color:#fff;border:none;font-size:1.35rem;line-height:1;cursor:pointer}
+  .vazio{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:44px 16px;background:var(--surface);border:1px dashed var(--lilac);border-radius:var(--radius)}
+  .vazio strong{display:block;font-family:"Baloo 2",cursive;font-size:1.2rem;color:var(--ink);margin-bottom:4px}
+
+  /* ---------- detail dialog ---------- */
+  dialog{border:none;padding:0;background:transparent;max-width:min(680px,94vw);width:100%}
+  dialog::backdrop{background:rgba(30,20,48,.55)}
+  .detalhe{background:var(--surface);color:var(--ink);border-radius:24px;overflow:hidden;max-height:88vh;overflow-y:auto}
+  .detalhe .galeria{background:var(--surface2)}
+  .detalhe .galeria img.principal{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .miniaturas{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap}
+  .miniaturas button{width:64px;height:64px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;min-height:64px}
+  .miniaturas button[aria-pressed="true"]{border-color:var(--purple)}
+  .miniaturas img{width:100%;height:100%;object-fit:cover}
+  .detalhe .info{padding:6px 24px 26px}
+  .detalhe h2{font-family:"Baloo 2",cursive;font-size:1.65rem;line-height:1.15;margin:10px 0 4px}
+  .detalhe .preco{font-size:1.6rem}
+  .detalhe .preco.consulta{font-size:1.05rem}
+  .detalhe p.desc{color:var(--ink-soft);margin:8px 0 0}
+  .ficha{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .ficha li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .ficha li b{color:var(--ink-soft);font-weight:700;text-align:left}
+  .ficha li span{text-align:right;font-weight:700}
+  .raros{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}
+  .raros caption{text-align:left;font-weight:800;padding-bottom:6px}
+  .raros th,.raros td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  .raros th{background:var(--surface2)}
+  .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:1rem}
+  .btn.roxo{background:var(--purple-deep);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn.roxo{color:#241733} }
+  .btn.contorno{background:transparent;color:var(--ink);border-color:var(--line)}
+  .fechar{position:sticky;top:0;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.15rem;cursor:pointer;z-index:2}
+
+  /* ---------- carrinho ---------- */
+  .card-abrir{flex:1;display:flex;flex-direction:column;width:100%;background:none;border:none;padding:0;text-align:left;cursor:pointer;color:inherit}
+  .card-abrir .corpo{flex:1;padding-bottom:2px}
+  .card-pe{margin-top:auto;padding:8px 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .add-btn{flex:none;min-height:44px;padding:9px 16px;border-radius:999px;border:none;background:var(--yellow);color:#3A2A00;font-weight:800;cursor:pointer;font-size:.92rem}
+  .add-btn:active{transform:scale(.96)}
+  .btn-carrinho{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--purple-deep);background:var(--purple-deep);color:#fff;font-weight:800;cursor:pointer}
+  @media (prefers-color-scheme: dark){ .btn-carrinho{color:#241733} }
+  .btn-carrinho svg{width:19px;height:19px;fill:currentColor;flex:none}
+  .btn-carrinho .n{position:absolute;top:-8px;right:-8px;min-width:25px;height:25px;padding:0 6px;border-radius:999px;background:var(--yellow);color:#3A2A00;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+  .btn-carrinho .n[hidden]{display:none}
+  #checkout-view{display:none}
+  #checkout-view.on{display:flex;flex-direction:column;flex:1;min-height:0}
+  .checkout-intro{font-weight:700;margin:8px 0 4px}
+  .checkout-erro{margin:10px 0 0;background:var(--yellow-soft);border:1px solid var(--yellow);color:var(--ink);font-weight:700;font-size:.92rem;line-height:1.45;border-radius:12px;padding:10px 14px}
+  .btn.roxo:disabled{opacity:.55;cursor:wait}
+  .resumo-linha{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .resumo-linha b{font-family:"Baloo 2",cursive;white-space:nowrap}
+  .entrega{margin-top:20px}
+  .entrega h3{font-family:"Baloo 2",cursive;font-size:1.15rem;margin:0 0 4px}
+  .entrega .ajuda{color:var(--ink-soft);font-size:.9rem;margin:0 0 12px;line-height:1.45}
+  .cep-linha{display:flex;gap:8px;flex-wrap:wrap}
+  .cep-linha input{flex:1 1 150px;min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;letter-spacing:.04em}
+  .cep-linha .btn{min-height:48px;padding:10px 20px}
+  .cep-linha .btn:disabled{opacity:.55;cursor:wait}
+  .frete-msg{margin:12px 0 0;background:var(--yellow-soft);border:1px solid var(--yellow);color:var(--ink);font-weight:700;font-size:.92rem;line-height:1.45;border-radius:12px;padding:10px 14px}
+  .frete-opcoes{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .frete-opcao{display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);cursor:pointer;font-weight:700}
+  .frete-opcao:has(input:checked){border-color:var(--purple);background:var(--surface2)}
+  .frete-opcao input{width:20px;height:20px;flex:none;accent-color:var(--purple-deep);margin:0}
+  .frete-opcao .rotulo{flex:1;line-height:1.35}
+  .frete-opcao .rotulo small{display:block;color:var(--ink-soft);font-weight:600;font-size:.85rem}
+  .frete-opcao .valor{font-family:"Baloo 2",cursive;font-weight:800;white-space:nowrap}
+  dialog#carrinho{max-width:none;width:min(440px,100vw);height:100dvh;max-height:100dvh;margin:0 0 0 auto}
+  dialog#carrinho::backdrop{background:rgba(30,20,48,.55)}
+  .carrinho{background:var(--surface);color:var(--ink);height:100%;display:flex;flex-direction:column;border-radius:24px 0 0 24px;overflow:hidden}
+  @media (max-width:560px){ .carrinho{border-radius:0} }
+  .carrinho header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 8px}
+  .carrinho h2{font-family:"Baloo 2",cursive;font-size:1.45rem;margin:0}
+  .carrinho .fechar{position:static;float:none;margin:0;flex:none}
+  .carrinho .itens{flex:1;overflow-y:auto;padding:4px 20px 10px}
+  .item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .item img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none;background:var(--surface2)}
+  .item .ph{width:58px;height:58px;border-radius:12px;background:var(--surface2);flex:none;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;font-family:"Baloo 2",cursive;font-weight:700;font-size:.6rem;line-height:1.15;color:var(--purple-deep);overflow:hidden}
+  .item .meio{flex:1;min-width:0}
+  .item .nome{font-weight:800;font-size:.95rem;line-height:1.25}
+  .item .unit{color:var(--ink-soft);font-size:.85rem}
+  .item .linha{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+  .qtd{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;padding:2px}
+  .qtd button{width:38px;height:38px;min-height:38px;border-radius:50%;border:none;background:var(--surface2);color:var(--ink);font-size:1.15rem;font-weight:800;cursor:pointer;line-height:1}
+  .qtd .qv{min-width:26px;text-align:center;font-weight:800}
+  .item .sub{font-weight:800;font-family:"Baloo 2",cursive;font-size:1.05rem}
+  .remover{background:none;border:none;color:var(--purple-deep);font-weight:700;font-size:.85rem;cursor:pointer;padding:6px 2px;min-height:36px;text-decoration:underline}
+  .carrinho .rodape-c{padding:14px 20px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));border-top:1px solid var(--line)}
+  .total-linha{display:flex;justify-content:space-between;align-items:baseline;font-family:"Baloo 2",cursive;font-size:1.3rem;font-weight:800;margin-bottom:10px}
+  .rodape-c .nota{color:var(--ink-soft);font-size:.88rem;margin:10px 0 0;line-height:1.45}
+  .rodape-c .btn{width:100%}
+  .rodape-c .btn.contorno{margin-top:8px}
+  .cart-vazio{text-align:center;color:var(--ink-soft);padding:38px 10px}
+  .cart-vazio strong{display:block;font-family:"Baloo 2",cursive;font-size:1.15rem;color:var(--ink);margin-bottom:4px}
+  .toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:800;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:34px;border-top:1px solid var(--line);background:var(--surface)}
+  .lojas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;padding:26px 0 8px}
+  .loja h3{font-family:"Baloo 2",cursive;margin:0 0 4px;font-size:1.2rem;color:var(--purple-deep)}
+  .loja p{margin:0;color:var(--ink-soft);font-size:.95rem}
+  .fim{padding:14px 0 30px;color:var(--ink-soft);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="marca">
+      <div class="marca-esq">
+        <div>
+          <img class="logo" src="assets/logotipo.png" alt="Papelaria Criativa Valentinas" />
+          <div class="slogan">Papel, Cola e <span>Carinho!</span></div>
+          <div class="onde">Shopping Vilarejo · Itaipava, Petrópolis/RJ — Lojas 141 e 150</div>
+        </div>
+        <img class="selo-marca" src="assets/selo-oncinha.jpg" alt="Selo da Papelaria Criativa Valentinas com a oncinha mascote" />
+      </div>
+      <nav class="social" aria-label="Redes sociais da Valentinas">
+        <a href="https://www.instagram.com/atelie.criativo.valentinas" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.1a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 11a4.4 4.4 0 1 1 0-8.7 4.4 4.4 0 0 1 0 8.7zm6.9-11.3a1.6 1.6 0 1 1-3.1 0 1.6 1.6 0 0 1 3.1 0z"/></svg>
+          @atelie.criativo.valentinas
+        </a>
+        <a href="https://www.tiktok.com/@papelariavalentinas" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.5-4.6V2h-3.4v13.7a2.9 2.9 0 1 1-2-2.7V9.5a6.3 6.3 0 1 0 5.4 6.2V8.6a8.1 8.1 0 0 0 4.6 1.4V6.6c-.3 0-.7 0-1-.1z"/></svg>
+          @papelariavalentinas
+        </a>
+      </nav>
+    </div>
+
+    <div class="chamada">
+      <p>Você cuida de tanta coisa. Deixa os detalhes com a gente!
+        <small>Espia o que tem na loja: encadernação feita no ateliê, papelaria fofa e presentinhos. Monte seu carrinho aqui na vitrine e pague na hora com Pix ou cartão.</small>
+      </p>
+      <span class="selo">Agora com carrinho · pague com Pix ou cartão</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="controles">
+    <div class="busca">
+      <div class="campo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 1 0 4.9 14.3l5 5 1.5-1.5-5-5A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/></svg>
+        <input type="search" id="busca" placeholder="Buscar na vitrine…" aria-label="Buscar produtos" />
+      </div>
+      <select id="faixa" aria-label="Filtrar por faixa de preço">
+        <option value="todas">Todas as faixas de preço</option>
+        <option value="ate25">Até R$ 25</option>
+        <option value="25a50">De R$ 25 a R$ 50</option>
+        <option value="mais50">Acima de R$ 50</option>
+        <option value="consulta">Preço na loja</option>
+      </select>
+      <select id="ordem" aria-label="Ordenar produtos">
+        <option value="destaque">Ordenar: destaques</option>
+        <option value="menor">Menor preço</option>
+        <option value="maior">Maior preço</option>
+        <option value="az">Nome (A–Z)</option>
+      </select>
+      <button class="btn-carrinho" id="abrir-carrinho" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45C5.09 14.32 5 14.65 5 15c0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        Carrinho
+        <span class="n" id="cart-n" hidden>0</span>
+      </button>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="Filtrar por categoria"></div>
+    <p class="contagem" id="contagem" aria-live="polite"></p>
+  </div>
+
+  <section class="grade" id="grade" aria-label="Produtos da vitrine"></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="lojas">
+      <div class="loja">
+        <h3>Loja 141 — Papelaria Criativa</h3>
+        <p>Presentes personalizados e a experiência da marca, no Shopping Vilarejo, Itaipava.</p>
+      </div>
+      <div class="loja">
+        <h3>Loja 150 — Ateliê</h3>
+        <p>Papelaria personalizada, produção, gráfica rápida e retirada de encomendas personalizadas.</p>
+      </div>
+      <div class="loja">
+        <h3>Encadernação sob encomenda</h3>
+        <p>Agendas, planners e cadernos com a sua capa: veja também a <a href="https://vitrine.bindylab.com.br/ateliecriativovalentinas" target="_blank" rel="noopener">vitrine no Bindylab</a>.</p>
+      </div>
+    </div>
+    <div class="fim">
+      <span>Valentinas · Papel, Cola e Carinho!</span>
+      <span>Preços de loja física. Disponibilidade confirmada no atendimento.</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-titulo">
+  <div class="detalhe">
+    <button class="fechar" id="fechar" aria-label="Fechar detalhes">✕</button>
+    <div class="galeria">
+      <img class="principal" id="dlg-img" src="assets/agenda-pooh.jpg" alt="" />
+      <div class="miniaturas" id="dlg-minis"></div>
+    </div>
+    <div class="info">
+      <span class="card tag" id="dlg-tag" style="background:var(--chip);color:var(--purple-deep);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:999px"></span>
+      <h2 id="dlg-titulo"></h2>
+      <div class="preco" id="dlg-preco"></div>
+      <p class="desc" id="dlg-desc"></p>
+      <ul class="ficha" id="dlg-ficha"></ul>
+      <div id="dlg-extra"></div>
+      <div class="acoes">
+        <button class="btn roxo" id="dlg-add" type="button">Adicionar ao carrinho</button>
+        <button class="btn contorno" id="voltar" type="button">Voltar pra vitrine</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="carrinho" aria-labelledby="cart-titulo">
+  <div class="carrinho">
+    <header>
+      <h2 id="cart-titulo">Seu carrinho</h2>
+      <button class="fechar" id="cart-fechar" type="button" aria-label="Fechar carrinho">✕</button>
+    </header>
+    <div class="itens" id="cart-itens"></div>
+    <div class="rodape-c" id="cart-rodape">
+      <div class="resumo-linha" id="cart-frete-linha" hidden><span id="cart-frete-rotulo">Frete</span><b id="cart-frete-valor"></b></div>
+      <div class="total-linha"><span>Total</span><span id="cart-total">R$ 0,00</span></div>
+      <button class="btn roxo" id="cart-finalizar" type="button">Finalizar compra</button>
+      <button class="btn contorno" id="cart-continuar" type="button">Continuar comprando</button>
+    </div>
+    <div id="checkout-view">
+      <div class="itens">
+        <p class="checkout-intro">Confira o resumo do seu pedido:</p>
+        <div id="checkout-lista"></div>
+        <section class="entrega" aria-labelledby="entrega-titulo">
+          <h3 id="entrega-titulo">Como você quer receber?</h3>
+          <p class="ajuda">Retire na loja sem frete ou calcule o envio pelos Correios (PAC ou SEDEX) informando seu CEP.</p>
+          <div class="cep-linha">
+            <input type="text" id="frete-cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Seu CEP · 00000-000" aria-label="CEP de destino para calcular o frete" />
+            <button class="btn contorno" id="frete-calcular" type="button">Calcular frete</button>
+          </div>
+          <p class="frete-msg" id="frete-msg" role="alert" hidden></p>
+          <div class="frete-opcoes" id="frete-opcoes" role="radiogroup" aria-label="Opções de entrega"></div>
+        </section>
+      </div>
+      <div class="rodape-c">
+        <div class="total-linha"><span>Total</span><span id="checkout-total">R$ 0,00</span></div>
+        <button class="btn roxo" id="checkout-pagar" type="button">Pagar com Pix ou cartão · InfinitePay</button>
+        <p class="checkout-erro" id="checkout-erro" role="alert" hidden></p>
+        <p class="nota">O pagamento é feito na hora, na página segura da InfinitePay, com Pix ou cartão — o mesmo checkout da nossa loja online. Depois do pagamento, a gente confirma seu pedido e combina a retirada na loja ou o envio.</p>
+        <button class="btn contorno" id="checkout-voltar" type="button">Voltar ao carrinho</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var PRODUTOS = [
+  {
+    id:"contorne-e-relaxe", nome:"CONTORNE E RELAXE", cat:"Cadernos", preco:47.90,
+    desc:"Caderno A5 com 40 desenhos em lineart suave, em cinza claro, pra traçar por cima com caneta preta, traço por traço — sem precisar saber desenhar. Não é livro de colorir: é pra desacelerar, relaxar e acalmar a mente.",
+    fotos:[], fonte:"", semFoto:true,
+    ficha:[["Tipo","Caderno A5 · 40 desenhos em lineart"],["Capa","18,5 × 24,5 cm"],["Estoque","2"]]
+  },
+  {
+    id:"caneca-capivara", nome:"Caneca Capivara — Depois do café, eu me expresso", cat:"Presentes", preco:47.00,
+    desc:"Caneca de cerâmica com capivarinha tomando café: na frente, “Depois do café eu me expresso”; no verso, “Eu amo capivara”. Presente certeiro pra quem ama café (e capivaras).",
+    fotos:["assets/caneca.jpg","assets/caneca-verso.jpg"], fonte:"Foto real da loja",
+    ficha:[["Tipo","Caneca de cerâmica"],["Tema","Capivara"],["Frente e verso","Duas artes na mesma caneca"],["Estoque","10"]]
+  },
+  {
+    id:"blind-notes", nome:"Blind Notes Nostalgia — Meninas Superpoderosas", cat:"Presentes", preco:49.90,
+    desc:"Saquinho surpresa da Coleção Nostalgia: dentro tem 1 bloquinho inteligente surpresa das Meninas Superpoderosas, 1 cartela de adesivos, 1 caderninho brochura e 1 chaveirinho no tema. Qual será o seu?",
+    fotos:["assets/blind-notes.jpg","assets/blind-notes-verso.jpg"], fonte:"Foto real da loja",
+    ficha:[["Código","PAP000720"],["Loja","Loja 141"],["Conteúdo","Bloquinho surpresa + adesivos + caderninho + chaveirinho"],["Embalagem","24 × 16 × 5 cm · 110,7 g"],["Estoque","54"]]
+  },
+  {
+    id:"botton-natal", nome:"Botton com Imã — Contagem Regressiva para o Natal", cat:"Natal", preco:14.90,
+    desc:"Botton de geladeira 5×5 cm com imã e canetinha que apaga: escreva quantos dias faltam pro Natal, apague e conte de novo. Uma forma divertida de envolver a família inteira na contagem!",
+    fotos:["assets/botton-natal.jpg"], fonte:"Foto real da loja",
+    ficha:[["Tamanho","5 × 5 cm"],["Fixação","Imã para geladeira"],["Acompanha","Caneta que apaga"],["Estoque","10"]]
+  },
+  {
+    id:"marca-texto", nome:"Kit Marca-Texto 6 Cores — I Like To", cat:"Papelaria", preco:19.90,
+    desc:"Kit com 6 mini marca-textos em tons pastel, cada um com um bichinho fofo. Pra deixar o planner e o caderno todos coloridinhos.",
+    fotos:["assets/marca-texto.jpg","assets/marca-texto-verso.jpg"], fonte:"Foto real da loja",
+    ficha:[["Código","CEI03190001"],["Conteúdo","6 cores pastel"],["Marca","Tianhao · linha I Like To"],["Estoque","10"]]
+  },
+  {
+    id:"borracha-crispy", nome:"Borracha Crispy Tris — Potinho com 8 unidades", cat:"Papelaria", preco:19.90,
+    desc:"Potinho divertido em formato de copo de frango frito, com 8 borrachinhas de coxinha crocante dentro. Sucesso garantido no estojo!",
+    fotos:["assets/borracha.jpg","assets/borracha-topo.jpg"], fonte:"Foto real da loja",
+    ficha:[["Código","BORRA57"],["Conteúdo","8 borrachas"],["Marca","Tris · linha Holic"],["Formato","Coxinhas de frango frito"],["Estoque","10"]]
+  },
+  {
+    id:"brochinho", nome:"Brochinho Surpresa Valentinas", cat:"Presentes", preco:7.90,
+    desc:"Broche colecionável surpresa de 25 mm, criação da Valentinas: são 10 coleções pra completar — Mundo Mágico, Bem Menininhas, Fofurices Kawaii, Geek, K-pop, Good Vibes, Esportes, Religiosas e Girl Power. Achou um raro? Ele vale vale-compras na loja!",
+    fotos:["assets/brochinho.jpg","assets/brochinho-colecoes.jpg"], fonte:"Foto real da loja",
+    ficha:[["Tipo","Broche redondo surpresa · 25 mm"],["Coleções","10 pra completar"],["Criação","Valentinas"],["Estoque","10"]],
+    raros:[["Comum","R$ 2,50"],["Incomum","R$ 5,00"],["Raro","R$ 12,50"],["Super Raro","R$ 25,00"],["Ultra Raro","R$ 50,00"]]
+  },
+  {
+    id:"agenda-pooh", nome:"Agenda Ursinho Pooh", cat:"Agendas", preco:79.90,
+    desc:"Agenda A5 com capa do Ursinho Pooh em aquarela, wire-o e aquele jeitinho de dois cadernos sobrepostos dos mockups do Bindylab.",
+    fotos:["assets/agenda-pooh.jpg"], fonte:"Mockup Bindylab",
+    ficha:[["Tipo","Agenda A5"],["Origem foto","Mockup do Bindylab"],["Venda","Na loja e sob encomenda"],["Estoque","10"]]
+  },
+  {
+    id:"boraplan", nome:"BoraPlan — Um dia de cada vez", cat:"Planners", preco:14.90,
+    desc:"Bloquinho BoraPlan com gatinho dorminhoco entre flores: 30 páginas, 14×20 cm, em papel offset 75g. Pra planejar sem pressa.",
+    fotos:["assets/boraplan.jpg"], fonte:"Mockup Bindylab",
+    ficha:[["Tipo","Bloco planejador"],["Páginas","30 · 14×20 cm · offset 75g"],["Origem foto","Mockup do Bindylab"],["Estoque","10"]]
+  },
+  {
+    id:"caderno-holografico", nome:"Caderno A5 Holográfico", cat:"Cadernos", preco:44.90,
+    desc:"Caderno A5 com capa holográfica divertida: “Como deseja fazer o dia acontecer hoje?” — com foco ou no improviso, você escolhe.",
+    fotos:["assets/caderno-holografico.jpg"], fonte:"Mockup Bindylab",
+    ficha:[["Tipo","Caderno A5"],["Origem foto","Mockup do Bindylab"],["Venda","Na loja e sob encomenda"],["Estoque","10"]]
+  },
+  {
+    id:"agenda-snoop", nome:"Agenda Snoop A5", cat:"Agendas", preco:79.90,
+    desc:"Agenda A5 rosa com a turminha do Snoopy em quadrinhos aquarelados. Pra começar 2027 com tudo organizadinho.",
+    fotos:["assets/agenda-snoop.jpg"], fonte:"Mockup Bindylab",
+    ficha:[["Tipo","Agenda A5"],["Origem foto","Mockup do Bindylab"],["Venda","Na loja e sob encomenda"],["Estoque","10"]]
+  },
+  {
+    id:"calendario-snoop", nome:"Calendário Snoop A6", cat:"Calendários", preco:24.90,
+    desc:"Calendário de mesa A6 2027 com Snoopy, Charlie Brown, Lucy, Linus e Woodstock em rosa. Companhia fofa pra mesa o ano inteiro.",
+    fotos:["assets/calendario-snoop.jpg"], fonte:"Mockup Bindylab",
+    ficha:[["Tipo","Calendário de mesa A6"],["Origem foto","Mockup do Bindylab"],["Venda","Na loja e sob encomenda"],["Estoque","10"]]
+  },
+  {
+    id:"planner-slim", nome:"Planner Slim", cat:"Planners", preco:65.90,
+    desc:"Planner Slim A5 clássico 2027 com capinha de doguinho.",
+    fotos:["assets/planner-slim-dog.jpg"], fonte:"Mockup Bindylab",
+    ficha:[["Tipo","Planner Slim A5 · Clássico · 2027"],["Origem foto","Mockup do Bindylab"],["Venda","Na loja e sob encomenda"],["Estoque","6"]]
+  },
+  {
+    id:"planner-a5-pooh", nome:"PLANNER A5 URSINHO POOH", cat:"Planners", preco:79.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000031"],["Estoque","10"]]
+  },
+  {
+    id:"caderno-a5-pooh", nome:"CADERNO A5 URSINHO POOH", cat:"Cadernos", preco:67.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000148"],["Estoque","10"]]
+  },
+  {
+    id:"bloco-a6-pooh", nome:"BLOCO A6 TURMA POOH", cat:"Blocos", preco:26.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000144"],["Estoque","10"]]
+  },
+  {
+    id:"calendario-turma-pooh", nome:"CALENDARIO TURMA POOH", cat:"Calendários", preco:24.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000155"],["Estoque","10"]]
+  },
+  {
+    id:"calendario-minizinho-pooh", nome:"CALENDÁRIO MINIZINHO POOH", cat:"Calendários", preco:15.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000156"],["Estoque","10"]]
+  },
+  {
+    id:"mini-planner-pooh", nome:"MINI PLANNER POOH", cat:"Planners", preco:37.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000035"],["Estoque","10"]]
+  },
+  {
+    id:"planner-snoop-a5", nome:"PLANNER SNOOP A5", cat:"Planners", preco:79.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000033"],["Estoque","10"]]
+  },
+  {
+    id:"caderno-snoop-a5", nome:"CADERNO SNOOP A5", cat:"Cadernos", preco:59.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000049"],["Estoque","10"]]
+  },
+  {
+    id:"bloquinho-a6-snoop", nome:"BLOQUINHO A6 SNOOP", cat:"Blocos", preco:26.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000114"],["Estoque","10"]]
+  },
+  {
+    id:"mini-calendario-snoop", nome:"MINI CALENDÁRIO SNOOP", cat:"Calendários", preco:15.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Estoque","10"]]
+  },
+  {
+    id:"mini-planner-snoop", nome:"MINI PLANNER SNOOP", cat:"Planners", preco:37.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000040"],["Estoque","10"]]
+  },
+  {
+    id:"agenda-pequeno-principe", nome:"AGENDA A5 PEQUENO PRÍNCIPE", cat:"Agendas", preco:79.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000042"],["Estoque","10"]]
+  },
+  {
+    id:"planner-pequeno-principe", nome:"PLANNER A5 PEQUENO PRÍNCIPE", cat:"Planners", preco:79.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000032"],["Estoque","10"]]
+  },
+  {
+    id:"caderno-pequeno-principe", nome:"CADERNO A5 PEQUENO PRÍNCIPE", cat:"Cadernos", preco:67.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000081"],["Estoque","10"]]
+  },
+  {
+    id:"bloco-pequeno-principe", nome:"BLOCO A6 PEQUENO PRINCÍPE", cat:"Blocos", preco:26.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000136"],["Estoque","10"]]
+  },
+  {
+    id:"mini-calendario-pequeno-principe", nome:"MINI CALENDÁRIO PEQUENO PRÍNCIPE", cat:"Calendários", preco:15.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000157"],["Estoque","10"]]
+  },
+  {
+    id:"agenda-2027-nil", nome:"AGENDA 2027 1DPP NIL", cat:"Agendas", preco:123.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","AGEND66"],["Estoque","10"]]
+  },
+  {
+    id:"planner-tech-holografico", nome:"PLANNER TECH HOLOGRÁFICO", cat:"Planners", preco:136.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PLANN32"],["Estoque","10"]]
+  },
+  {
+    id:"planner-slim-cat", nome:"PLANNER SLIM CAT", cat:"Planners", preco:65.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Estoque","10"]]
+  },
+  {
+    id:"planner-slim-cerejinha", nome:"PLANNER SLIM CEREJINHA", cat:"Planners", preco:65.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Estoque","10"]]
+  },
+  {
+    id:"planner-semanal-muclub", nome:"PLANNER SEMANAL MUCLUB", cat:"Planners", preco:89.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PLANN34"],["Estoque","10"]]
+  },
+  {
+    id:"planner-diario-muclub", nome:"PLANNER DIÁRIO MUCLUB", cat:"Planners", preco:89.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PLANN31"],["Estoque","10"]]
+  },
+  {
+    id:"mini-calendario-muclub", nome:"MINI CALENDÁRIO MUCLUB", cat:"Calendários", preco:22.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","MINIC6"],["Estoque","10"]]
+  },
+  {
+    id:"calendario-mesa-muclub", nome:"CALENDÁRIO DE MESA A6 MUCLUB", cat:"Calendários", preco:33.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000080"],["Estoque","10"]]
+  },
+  {
+    id:"com-seu-nome-grade", nome:"Com o seu nome (Capa Grade, A5)", cat:"Agendas", preco:59.00, apartir:true,
+    desc:"Personalizável com o seu nome.", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Personalização","Com o seu nome"],["Preço","a partir de R$ 59,00"],["Estoque","10"]]
+  },
+  {
+    id:"com-seu-nome-crista", nome:"Com o seu nome (Agenda Cristã 18cm×18cm)", cat:"Agendas", preco:139.00, apartir:true,
+    desc:"Personalizável com o seu nome.", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Personalização","Com o seu nome"],["Preço","a partir de R$ 139,00"],["Estoque","10"]]
+  },
+  {
+    id:"planner-modular", nome:"PLANNER MODULAR 4 EM 1", cat:"Planners", preco:79.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Estoque","10"]]
+  },
+  {
+    id:"planners-trimestrais-crafters", nome:"Planners trimestrais Coleção Crafter´s", cat:"Planners", preco:69.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Estoque","10"]]
+  },
+  {
+    id:"capa-planner-mensal", nome:"Capa Planner Mensal Brochura", cat:"Planners", preco:24.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Estoque","10"]]
+  },
+  {
+    id:"boraplan-brilhe", nome:"BoraPlan — Brilhe do seu jeito", cat:"Planners", preco:14.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Estoque","10"]]
+  },
+  {
+    id:"agenda-frida", nome:"AGENDA PERMANENTE FRIDA", cat:"Agendas", preco:92.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Código","PAP000055"],["Estoque","10"]]
+  },
+  {
+    id:"boraplan-dias-leves", nome:"BoraPlan — dias leves", cat:"Planners", preco:14.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Estoque","10"]]
+  },
+  {
+    id:"boraplan-fe", nome:"BoraPlan — planeje com fé, siga com leveza", cat:"Planners", preco:14.90,
+    desc:"", fotos:[], fonte:"", semFoto:true,
+    ficha:[["Estoque","10"]]
+  }
+];
+
+var CATS = ["Todas","Agendas","Planners","Cadernos","Blocos","Calendários","Papelaria","Presentes","Natal"];
+var estado = { cat:"Todas", busca:"", faixa:"todas", ordem:"destaque" };
+var atual = null;
+
+var grade = document.getElementById("grade");
+var contagem = document.getElementById("contagem");
+var dlg = document.getElementById("dlg");
+
+function fmt(v){ return "R$ " + v.toFixed(2).replace(".", ","); }
+
+function faixaOk(p){
+  if (estado.faixa === "todas") return true;
+  if (estado.faixa === "consulta") return p.preco === null;
+  if (p.preco === null) return false;
+  if (estado.faixa === "ate25") return p.preco <= 25;
+  if (estado.faixa === "25a50") return p.preco > 25 && p.preco <= 50;
+  if (estado.faixa === "mais50") return p.preco > 50;
+  return true;
+}
+
+function filtrados(){
+  var q = estado.busca.trim().toLowerCase();
+  var lista = PRODUTOS.filter(function(p){
+    if (estado.cat !== "Todas" && p.cat !== estado.cat) return false;
+    if (!faixaOk(p)) return false;
+    if (q && (p.nome + " " + p.desc + " " + p.cat).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  if (estado.ordem === "menor") lista.sort(function(a,b){ return (a.preco===null?1e9:a.preco) - (b.preco===null?1e9:b.preco); });
+  if (estado.ordem === "maior") lista.sort(function(a,b){ return (b.preco===null?-1:b.preco) - (a.preco===null?-1:a.preco); });
+  if (estado.ordem === "az") lista.sort(function(a,b){ return a.nome.localeCompare(b.nome, "pt-BR"); });
+  return lista;
+}
+
+function semFotoHTML(p){
+  return '<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;text-align:center;background:var(--surface2)">'
+    + '<div style="font-family:\'Baloo 2\',cursive;font-weight:800;font-size:1.12rem;color:var(--purple-deep);line-height:1.2">' + p.nome + '</div>'
+    + '<div style="font-size:.8rem;font-weight:700;color:var(--ink-soft)">foto a caminho</div></div>';
+}
+
+function render(){
+  var lista = filtrados();
+  grade.innerHTML = "";
+  if (!lista.length){
+    var vazio = document.createElement("div");
+    vazio.className = "vazio";
+    vazio.innerHTML = "<strong>Nada por aqui com esse filtro…</strong>Tenta outra palavra ou limpa os filtros pra ver a vitrine toda.";
+    grade.appendChild(vazio);
+  }
+  lista.forEach(function(p){
+    var card = document.createElement("div");
+    card.className = "card";
+    var fotoHTML = p.semFoto ? semFotoHTML(p)
+      : '<img src="' + p.fotos[0] + '" alt="' + p.nome + '" loading="lazy" />';
+    card.innerHTML =
+      '<button class="card-abrir" type="button" aria-label="Ver detalhes de ' + p.nome + '">'
+      + '<span class="foto">' + fotoHTML + (p.fonte ? '<span class="fonte">' + p.fonte + '</span>' : '') + '</span>'
+      + '<span class="corpo">'
+      + '<span class="tag">' + p.cat + '</span>'
+      + '<h3>' + p.nome + '</h3>'
+      + '<span class="desc">' + p.desc + '</span>'
+      + '</span></button>'
+      + '<span class="card-pe">'
+      + (p.preco !== null ? '<span class="preco">' + (p.apartir ? '<small style="display:block;font-family:Nunito,sans-serif;font-size:.68rem;font-weight:800;color:var(--ink-soft);line-height:1.1">a partir de</small>' : '') + fmt(p.preco) + '</span>' : '<span class="preco consulta">Consulte o preço na loja</span>')
+      + (p.preco !== null ? '<button class="add-btn" type="button">Adicionar</button>' : '')
+      + '</span>';
+    card.querySelector(".card-abrir").addEventListener("click", function(){ abrir(p); });
+    var addBtn = card.querySelector(".add-btn");
+    if (addBtn) addBtn.addEventListener("click", function(){ adicionar(p); });
+    grade.appendChild(card);
+  });
+  contagem.textContent = lista.length + (lista.length === 1 ? " produto na vitrine" : " produtos na vitrine")
+    + (estado.cat !== "Todas" ? " em " + estado.cat : "") + ".";
+}
+
+function abrir(p){
+  atual = p;
+  document.getElementById("dlg-titulo").textContent = p.nome;
+  document.getElementById("dlg-tag").textContent = p.cat;
+  var precoEl = document.getElementById("dlg-preco");
+  if (p.preco !== null){ precoEl.textContent = (p.apartir ? "a partir de " : "") + fmt(p.preco); precoEl.className = "preco"; }
+  else { precoEl.textContent = "Consulte o preço na loja"; precoEl.className = "preco consulta"; }
+  document.getElementById("dlg-desc").textContent = p.desc;
+
+  var ficha = document.getElementById("dlg-ficha");
+  ficha.innerHTML = "";
+  (p.ficha || []).forEach(function(par){
+    var li = document.createElement("li");
+    li.innerHTML = "<b>" + par[0] + "</b><span>" + par[1] + "</span>";
+    ficha.appendChild(li);
+  });
+
+  var extra = document.getElementById("dlg-extra");
+  extra.innerHTML = "";
+  if (p.raros){
+    var linhas = p.raros.map(function(r){ return "<tr><td>" + r[0] + "</td><td>" + r[1] + " em vale-compras</td></tr>"; }).join("");
+    extra.innerHTML = '<table class="raros"><caption>Raros valem vale-compras:</caption><thead><tr><th>Raridade</th><th>Vale-compras</th></tr></thead><tbody>' + linhas + "</tbody></table>";
+  }
+
+  var img = document.getElementById("dlg-img");
+  var minis = document.getElementById("dlg-minis");
+  minis.innerHTML = "";
+  if (p.semFoto){
+    img.style.display = "none";
+  } else {
+    img.style.display = "";
+    img.src = p.fotos[0]; img.alt = p.nome;
+    if (p.fotos.length > 1){
+      p.fotos.forEach(function(src, i){
+        var b = document.createElement("button");
+        b.setAttribute("aria-label", "Foto " + (i + 1) + " de " + p.nome);
+        b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+        b.innerHTML = '<img src="' + src + '" alt="" />';
+        b.addEventListener("click", function(){
+          img.src = src;
+          minis.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+          b.setAttribute("aria-pressed","true");
+        });
+        minis.appendChild(b);
+      });
+    }
+  }
+  if (typeof dlg.showModal === "function") dlg.showModal();
+  else dlg.setAttribute("open", "");
+}
+
+function fecharDlg(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+document.getElementById("fechar").addEventListener("click", fecharDlg);
+document.getElementById("voltar").addEventListener("click", fecharDlg);
+dlg.addEventListener("click", function(e){ if (e.target === dlg) fecharDlg(); });
+
+var catsEl = document.getElementById("cats");
+CATS.forEach(function(c){
+  var b = document.createElement("button");
+  b.className = "cat"; b.textContent = c;
+  b.setAttribute("aria-pressed", c === "Todas" ? "true" : "false");
+  b.addEventListener("click", function(){
+    estado.cat = c;
+    catsEl.querySelectorAll(".cat").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+    b.setAttribute("aria-pressed","true");
+    render();
+  });
+  catsEl.appendChild(b);
+});
+
+document.getElementById("busca").addEventListener("input", function(e){ estado.busca = e.target.value; render(); });
+document.getElementById("faixa").addEventListener("change", function(e){ estado.faixa = e.target.value; render(); });
+document.getElementById("ordem").addEventListener("change", function(e){ estado.ordem = e.target.value; render(); });
+
+/* ---------- carrinho (só nesta visita, sem salvar dados) ---------- */
+var carrinho = {};
+var cartDlg = document.getElementById("carrinho");
+var toastTimer = null;
+
+function qtdTotal(){ var n = 0; for (var k in carrinho) n += carrinho[k]; return n; }
+function totalCarrinho(){
+  var t = 0;
+  PRODUTOS.forEach(function(p){ if (carrinho[p.id]) t += p.preco * carrinho[p.id]; });
+  return t;
+}
+
+/* ---------- frete calculado (Correios via Melhor Envio, cotado no servidor) ---------- */
+var SERVIDOR = "https://vitrine-valentinas-servidor-production-3q2ugyra.up.esteio.cloud";
+var frete = { cepCotado:"", opcoes:[], selecionado:"retirada" };
+
+function opcaoFrete(){
+  if (frete.selecionado === "retirada") return null;
+  for (var i = 0; i < frete.opcoes.length; i++){
+    if (frete.opcoes[i].service_id === frete.selecionado) return frete.opcoes[i];
+  }
+  return null;
+}
+function valorFrete(){
+  var op = opcaoFrete();
+  return op ? op.price_cents / 100 : 0;
+}
+function totalComFrete(){ return totalCarrinho() + valorFrete(); }
+function prazoTexto(op){
+  var min = op.delivery_min_days, max = op.delivery_max_days;
+  if (min == null && max == null) return "";
+  if (min != null && max != null && min !== max) return min + " a " + max + " dias úteis";
+  var d = (max != null ? max : min);
+  return d + (d === 1 ? " dia útil" : " dias úteis");
+}
+function mascaraCep(v){
+  var d = v.replace(/\D/g, "").slice(0, 8);
+  return d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+}
+function mostrarMsgFrete(html){
+  var msg = document.getElementById("frete-msg");
+  if (!html){ msg.hidden = true; msg.innerHTML = ""; return; }
+  msg.innerHTML = html;
+  msg.hidden = false;
+}
+function renderOpcoesFrete(){
+  var box = document.getElementById("frete-opcoes");
+  box.innerHTML = "";
+  function opcaoHTML(valor, rotulo, detalhe, preco){
+    var label = document.createElement("label");
+    label.className = "frete-opcao";
+    label.innerHTML = '<input type="radio" name="entrega" value="' + valor + '" aria-label="' + rotulo + " — " + preco + '"'
+      + (String(frete.selecionado) === String(valor) ? " checked" : "") + ' />'
+      + '<span class="rotulo">' + rotulo + (detalhe ? "<small>" + detalhe + "</small>" : "") + "</span>"
+      + '<span class="valor">' + preco + "</span>";
+    label.querySelector("input").addEventListener("change", function(){
+      frete.selecionado = valor === "retirada" ? "retirada" : Number(valor);
+      atualizarTotais();
+    });
+    box.appendChild(label);
+  }
+  frete.opcoes.forEach(function(op){
+    opcaoHTML(op.service_id, "Correios " + op.name, prazoTexto(op), fmt(op.price_cents / 100));
+  });
+  opcaoHTML("retirada", "Retirar na loja", "Shopping Vilarejo, Itaipava — Lojas 141 e 150", "sem frete");
+}
+function atualizarTotais(){
+  var op = opcaoFrete();
+  var linha = document.getElementById("cart-frete-linha");
+  if (op){
+    document.getElementById("cart-frete-rotulo").textContent = "Frete Correios " + op.name;
+    document.getElementById("cart-frete-valor").textContent = fmt(op.price_cents / 100);
+    linha.hidden = false;
+  } else {
+    linha.hidden = true;
+  }
+  document.getElementById("cart-total").textContent = fmt(totalComFrete());
+  renderResumoCheckout();
+}
+function renderResumoCheckout(){
+  var lista = document.getElementById("checkout-lista");
+  lista.innerHTML = "";
+  PRODUTOS.forEach(function(p){
+    if (!carrinho[p.id]) return;
+    var linha = document.createElement("div");
+    linha.className = "resumo-linha";
+    linha.innerHTML = "<span>" + carrinho[p.id] + " × " + p.nome + "</span><b>" + fmt(p.preco * carrinho[p.id]) + "</b>";
+    lista.appendChild(linha);
+  });
+  var op = opcaoFrete();
+  var entrega = document.createElement("div");
+  entrega.className = "resumo-linha";
+  entrega.innerHTML = op
+    ? "<span>Frete Correios " + op.name + " · CEP " + frete.cepCotado + "</span><b>" + fmt(op.price_cents / 100) + "</b>"
+    : "<span>Retirada na loja</span><b>sem frete</b>";
+  lista.appendChild(entrega);
+  document.getElementById("checkout-total").textContent = fmt(totalComFrete());
+}
+function calcularFrete(){
+  var input = document.getElementById("frete-cep");
+  var btn = document.getElementById("frete-calcular");
+  var cep = mascaraCep(input.value);
+  input.value = cep;
+  if (cep.replace(/\D/g, "").length !== 8){
+    mostrarMsgFrete("Confira o CEP: ele precisa ter 8 números, no formato 00000-000.");
+    input.focus();
+    return;
+  }
+  mostrarMsgFrete("");
+  btn.disabled = true;
+  btn.textContent = "Calculando…";
+  fetch(SERVIDOR + "/api/frete", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ cep: cep })
+  }).then(function(res){
+    return res.json().then(function(data){ return { status: res.status, data: data }; }, function(){ return { status: res.status, data: null }; });
+  }).then(function(r){
+    btn.disabled = false;
+    btn.textContent = "Calcular frete";
+    if (r.status === 200 && r.data && r.data.options && r.data.options.length){
+      frete.cepCotado = cep;
+      frete.opcoes = r.data.options;
+      var pac = null;
+      r.data.options.forEach(function(op){ if (op.service_id === 1) pac = op; });
+      frete.selecionado = (pac || r.data.options[0]).service_id;
+      renderOpcoesFrete();
+      atualizarTotais();
+    } else if (r.status === 400){
+      frete.opcoes = []; frete.cepCotado = ""; frete.selecionado = "retirada";
+      renderOpcoesFrete(); atualizarTotais();
+      mostrarMsgFrete("Esse CEP não foi reconhecido. Confira os números e tente de novo — ou retire na loja, sem frete.");
+    } else {
+      frete.opcoes = []; frete.cepCotado = ""; frete.selecionado = "retirada";
+      renderOpcoesFrete(); atualizarTotais();
+      mostrarMsgFrete('O frete calculado está indisponível no momento. Você pode finalizar com retirada na loja ou falar com a gente no <a href="https://wa.me/5524993285554" target="_blank" rel="noopener">WhatsApp (24) 99328-5554</a> que a gente combina o envio.');
+    }
+  }).catch(function(){
+    btn.disabled = false;
+    btn.textContent = "Calcular frete";
+    frete.opcoes = []; frete.cepCotado = ""; frete.selecionado = "retirada";
+    renderOpcoesFrete(); atualizarTotais();
+    mostrarMsgFrete('O frete calculado está indisponível no momento. Você pode finalizar com retirada na loja ou falar com a gente no <a href="https://wa.me/5524993285554" target="_blank" rel="noopener">WhatsApp (24) 99328-5554</a> que a gente combina o envio.');
+  });
+}
+function mostrarToast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+}
+function adicionar(p){
+  if (p.preco === null) return;
+  carrinho[p.id] = (carrinho[p.id] || 0) + 1;
+  renderCarrinho();
+  mostrarToast(p.nome + " entrou no carrinho!");
+}
+function mudarQtd(id, d){
+  carrinho[id] = (carrinho[id] || 0) + d;
+  if (carrinho[id] <= 0) delete carrinho[id];
+  renderCarrinho();
+}
+function mostrarCarrinho(){
+  document.getElementById("checkout-view").classList.remove("on");
+  document.getElementById("cart-itens").style.display = "";
+  document.getElementById("cart-rodape").style.display = "";
+}
+function mostrarCheckout(){
+  var erroEl = document.getElementById("checkout-erro");
+  erroEl.hidden = true;
+  erroEl.textContent = "";
+  renderOpcoesFrete();
+  renderResumoCheckout();
+  document.getElementById("cart-itens").style.display = "none";
+  document.getElementById("cart-rodape").style.display = "none";
+  document.getElementById("checkout-view").classList.add("on");
+}
+function renderCarrinho(){
+  mostrarCarrinho();
+  var n = qtdTotal();
+  var badge = document.getElementById("cart-n");
+  badge.hidden = n === 0;
+  badge.textContent = n;
+  var box = document.getElementById("cart-itens");
+  var rodape = document.getElementById("cart-rodape");
+  box.innerHTML = "";
+  var itens = PRODUTOS.filter(function(p){ return carrinho[p.id] > 0; });
+  if (!itens.length){
+    box.innerHTML = '<div class="cart-vazio"><strong>Seu carrinho está vazio</strong>Escolha um produtinho na vitrine e toque em “Adicionar”.</div>';
+    rodape.style.display = "none";
+    return;
+  }
+  rodape.style.display = "";
+  itens.forEach(function(p){
+    var q = carrinho[p.id];
+    var div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML =
+      (p.fotos && p.fotos.length ? '<img src="' + p.fotos[0] + '" alt="" />' : '<span class="ph">' + p.nome + '</span>')
+      + '<div class="meio"><div class="nome">' + p.nome + '</div>'
+      + '<div class="unit">' + fmt(p.preco) + ' cada</div>'
+      + '<div class="linha"><span class="qtd">'
+      + '<button type="button" data-a="menos" aria-label="Diminuir quantidade de ' + p.nome + '">−</button>'
+      + '<span class="qv">' + q + '</span>'
+      + '<button type="button" data-a="mais" aria-label="Aumentar quantidade de ' + p.nome + '">+</button></span>'
+      + '<span class="sub">' + fmt(p.preco * q) + '</span></div>'
+      + '<button class="remover" type="button" data-a="remover">Remover</button>'
+      + '</div>';
+    div.querySelector('[data-a="menos"]').addEventListener("click", function(){ mudarQtd(p.id, -1); });
+    div.querySelector('[data-a="mais"]').addEventListener("click", function(){ mudarQtd(p.id, 1); });
+    div.querySelector('[data-a="remover"]').addEventListener("click", function(){ delete carrinho[p.id]; renderCarrinho(); });
+    box.appendChild(div);
+  });
+  atualizarTotais();
+}
+function abrirCarrinho(){
+  renderCarrinho();
+  if (typeof cartDlg.showModal === "function") cartDlg.showModal();
+  else cartDlg.setAttribute("open", "");
+}
+function fecharCarrinho(){ if (cartDlg.close) cartDlg.close(); else cartDlg.removeAttribute("open"); }
+document.getElementById("abrir-carrinho").addEventListener("click", abrirCarrinho);
+document.getElementById("cart-fechar").addEventListener("click", fecharCarrinho);
+document.getElementById("cart-continuar").addEventListener("click", fecharCarrinho);
+document.getElementById("cart-finalizar").addEventListener("click", mostrarCheckout);
+document.getElementById("checkout-voltar").addEventListener("click", mostrarCarrinho);
+document.getElementById("frete-calcular").addEventListener("click", calcularFrete);
+document.getElementById("frete-cep").addEventListener("input", function(e){
+  e.target.value = mascaraCep(e.target.value);
+  if (frete.cepCotado && e.target.value !== frete.cepCotado){
+    frete.opcoes = []; frete.cepCotado = ""; frete.selecionado = "retirada";
+    mostrarMsgFrete("");
+    renderOpcoesFrete();
+    atualizarTotais();
+  }
+});
+document.getElementById("frete-cep").addEventListener("keydown", function(e){
+  if (e.key === "Enter"){ e.preventDefault(); calcularFrete(); }
+});
+document.getElementById("checkout-pagar").addEventListener("click", function(){
+  var btn = this;
+  var erro = document.getElementById("checkout-erro");
+  erro.hidden = true;
+  erro.textContent = "";
+  var items = [];
+  PRODUTOS.forEach(function(p){
+    if (carrinho[p.id] > 0) items.push({ name: p.nome, quantity: carrinho[p.id] });
+  });
+  if (!items.length){
+    erro.textContent = "Seu carrinho está vazio — adicione um produtinho antes de pagar.";
+    erro.hidden = false;
+    return;
+  }
+  btn.disabled = true;
+  var janela = window.open("", "_blank");
+  function falhou(){
+    if (janela) janela.close();
+    erro.textContent = "Não foi possível criar o pagamento agora, tente novamente.";
+    erro.hidden = false;
+    btn.disabled = false;
+  }
+  var payload = { items: items };
+  var opFrete = opcaoFrete();
+  if (opFrete) payload.shipping = { cep: frete.cepCotado, service_id: opFrete.service_id };
+  fetch(SERVIDOR + "/api/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(function(res){
+    return res.json().then(function(data){ return { ok: res.ok, data: data }; }, function(){ return { ok: false, data: null }; });
+  }).then(function(r){
+    if (r.ok && r.data && r.data.checkout_url){
+      if (janela) janela.location.href = r.data.checkout_url;
+      else window.open(r.data.checkout_url, "_blank", "noopener");
+      btn.disabled = false;
+    } else {
+      falhou();
+    }
+  }).catch(function(){ falhou(); });
+});
+cartDlg.addEventListener("click", function(e){ if (e.target === cartDlg) fecharCarrinho(); });
+document.getElementById("dlg-add").addEventListener("click", function(){
+  if (!atual) return;
+  adicionar(atual);
+  fecharDlg();
+  abrirCarrinho();
+});
+
+render();
+renderCarrinho();
+</script>
+</body>
+</html>
