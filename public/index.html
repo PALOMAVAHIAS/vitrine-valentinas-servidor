@@ -78,6 +78,17 @@
   .cat[aria-pressed="true"]{background:var(--purple-deep);border-color:var(--purple-deep);color:#fff}
   @media (prefers-color-scheme: dark){ .cat[aria-pressed="true"]{color:#241733} }
   .contagem{color:var(--ink-soft);font-size:.92rem;margin:12px 2px 0}
+  @media (max-width:640px){
+    .controles{padding:10px 0 6px}
+    .busca{gap:8px}
+    .busca .campo{flex:1 1 100%}
+    .busca select{flex:1 1 0;min-width:0;padding:9px 30px 9px 12px;font-size:.88rem}
+    .btn-carrinho{flex:none;padding:9px 16px}
+    .cats{flex-wrap:nowrap;overflow-x:auto;margin:10px -16px 0;padding:2px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .cats::-webkit-scrollbar{display:none}
+    .cat{flex:none;min-height:40px;padding:8px 16px;font-size:.92rem}
+    .contagem{margin-top:6px}
+  }
 
   /* ---------- grid ---------- */
   .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:14px 0 10px}
@@ -657,7 +668,7 @@ var PRODUTOS = [
   }
 ];
 
-var CATS = ["Todas","Agendas","Planners","Cadernos","Blocos","Calendários","Papelaria","Presentes","Natal"];
+var CATS = ["Todas","Agendas","Planners","Cadernos","Blocos","Calendários","Papelaria","Presentes"];
 var estado = { cat:"Todas", busca:"", faixa:"todas", ordem:"destaque" };
 var atual = null;
 
