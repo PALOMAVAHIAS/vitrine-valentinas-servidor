@@ -97,7 +97,7 @@
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:left;padding:0;cursor:pointer;color:var(--ink);width:100%}
   .card:hover{border-color:var(--lilac)}
   .card .foto{position:relative;aspect-ratio:4/3.4;background:var(--surface2)}
-  .card .foto img{width:100%;height:100%;object-fit:cover}
+  .card .foto img{width:100%;height:100%;object-fit:contain}
   .card .foto .fonte{position:absolute;left:10px;bottom:10px;background:rgba(46,36,64,.82);color:#fff;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
   .card .corpo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:5px;flex:1}
   .card .tag{align-self:flex-start;background:var(--chip);color:var(--purple-deep);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:999px}
@@ -116,7 +116,7 @@
   dialog::backdrop{background:rgba(30,20,48,.55)}
   .detalhe{background:var(--surface);color:var(--ink);border-radius:24px;overflow:hidden;max-height:88vh;overflow-y:auto}
   .detalhe .galeria{background:var(--surface2)}
-  .detalhe .galeria img.principal{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .detalhe .galeria img.principal{width:100%;max-height:62vh;object-fit:contain;background:var(--surface2)}
   .miniaturas{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap}
   .miniaturas button{width:64px;height:64px;padding:0;border-radius:12px;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;min-height:64px}
   .miniaturas button[aria-pressed="true"]{border-color:var(--purple)}
